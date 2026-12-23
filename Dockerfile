@@ -22,7 +22,7 @@ COPY packages/shared/package.json packages/shared/package.json
 COPY packages/validation/package.json packages/validation/package.json
 COPY packages/database/package.json packages/database/package.json
 
-RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --frozen-lockfile --filter @queueless/api...
+RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --frozen-lockfile
 
 COPY apps/api apps/api
 COPY packages/shared packages/shared
