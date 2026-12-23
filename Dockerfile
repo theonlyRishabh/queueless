@@ -1,7 +1,8 @@
 # syntax=docker/dockerfile:1.7
 # Production image for the QueueLess API (NestJS + Prisma + Socket.IO).
 # Build context is the repository root (workspace packages are required).
-# CACHE_BUST: 2026-12-23-3
+
+ARG RENDER_GIT_COMMIT
 
 FROM node:24-bookworm-slim AS build
 
@@ -21,7 +22,7 @@ COPY packages/shared/package.json packages/shared/package.json
 COPY packages/validation/package.json packages/validation/package.json
 COPY packages/database/package.json packages/database/package.json
 
-RUN pnpm install --frozen-lockfile --filter @queueless/api...
+RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --frozen-lockfile --filter @queueless/api...
 
 COPY apps/api apps/api
 COPY packages/shared packages/shared
