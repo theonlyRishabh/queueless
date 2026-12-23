@@ -11,13 +11,17 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@gsap/react": "^2.1.2",
     "@hookform/resolvers": "7.0.25",
     "@queueless/shared": "workspace:*",
     "@queueless/validation": "workspace:*",
     "@tanstack/react-query": "5.108.9",
     "framer-motion": "15.0.3",
+    "gsap": "^3.15.1",
     "lucide-react": "1.95.0",
+    "motion": "^15.0.3",
     "next": "16.5.3",
+    "ogl": "^1.0.11",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "7.94.0",
