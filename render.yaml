@@ -1,0 +1,48 @@
+# Render Blueprint for the QueueLess API.
+# PostgreSQL is hosted on Neon; secrets (DATABASE_URL, DIRECT_URL, JWT_SECRET,
+# SESSION_SECRET) are supplied at Blueprint approval time (sync: false).
+#
+# For the Neon connection strings:
+#   DATABASE_URL -> pooled endpoint, runtime role `queueless_app` (RLS enforced)
+#   DIRECT_URL   -> direct endpoint, owner role `queueless_owner` (migrations only)
+
+services:
+  - type: web
+    name: queueless-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: singapore
+    branch: main
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: WEB_APP_URL
+        value: https://queueless-cyan-two.vercel.app
+      - key: CORS_ORIGINS
+        value: https://queueless-cyan-two.vercel.app
+      - key: NOTIFICATION_LINK_BASE_URL
+        value: https://queueless-cyan-two.vercel.app
+      - key: ACCESS_TOKEN_TTL_SECONDS
+        value: "900"
+      - key: REFRESH_TOKEN_TTL_DAYS
+        value: "30"
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: PAYMENTS_TEST_MODE
+        value: "false"
+      - key: SEED_DEMO
+        value: "false"
+      - key: OUTBOX_POLL_INTERVAL_MS
+        value: "750"
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SESSION_SECRET
+        sync: false

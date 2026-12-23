@@ -22,8 +22,8 @@ export class AppConfigService {
   readonly nodeEnv = process.env.NODE_ENV ?? 'development';
   readonly isProduction = this.nodeEnv === 'production';
   readonly isTest = this.nodeEnv === 'test';
-  readonly port = num(process.env.API_PORT, 4000);
-  readonly apiUrl = process.env.API_URL ?? `http://localhost:${this.port}`;
+  readonly port = num(process.env.API_PORT ?? process.env.PORT, 4000);
+  readonly apiUrl = process.env.API_URL ?? process.env.RENDER_EXTERNAL_URL ?? `http://localhost:${this.port}`;
   readonly webAppUrl = (process.env.WEB_APP_URL ?? process.env.NOTIFICATION_LINK_BASE_URL ?? 'http://localhost:3000').replace(/\/$/, '');
   readonly corsOrigins = list(process.env.CORS_ORIGINS).length ? list(process.env.CORS_ORIGINS) : [this.webAppUrl];
 
