@@ -23,6 +23,7 @@ RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --no-frozen-lock
 RUN pnpm --filter @queueless/shared build \
   && pnpm --filter @queueless/validation build \
   && pnpm --filter @queueless/database build \
+  && pnpm --filter @queueless/api add -D @types/nodemailer@6.4.17 \
   && pnpm --filter @queueless/api build
 
 FROM node:24-bookworm-slim AS runtime
