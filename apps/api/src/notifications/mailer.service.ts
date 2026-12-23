@@ -1,0 +1,116 @@
+import { Injectable, Logger } from '@nestjs/common';
+import { PRODUCT_NAME } from '@queueless/shared';
+import { AppConfigService } from '../core/config.service';
+
+export interface MailSendInput {
+  to: string;
+  subject: string;
+  text: string;
+  html?: string;
+  tag?: string;
+}
+
+export interface MailSendResult {
+  simulated: boolean;
+  id: string;
+}
+
+export interface EmailLayoutInput {
+  title: string;
+  intro: string;
+  cta?: { label: string; url: string };
+  footnote?: string;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+/** Simple, email-client-safe branded HTML layout. */
+export function emailLayout(input: EmailLayoutInput): string {
+  const cta = input.cta
+    ? `<tr><td style="padding:8px 0 24px 0"><a href="${escapeHtml(input.cta.url)}" style="display:inline-block;background:#635BFF;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:10px">${escapeHtml(input.cta.label)}</a></td></tr>`
+    : '';
+  const footnote = input.footnote
+    ? `<tr><td style="padding-top:16px;border-top:1px solid #E5E7EB;color:#6B7280;font-size:12px;line-height:18px">${escapeHtml(input.footnote)}</td></tr>`
+    : '';
+  return `<!doctype html>
+<html>
+  <body style="margin:0;padding:0;background:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F8FAFC;padding:32px 12px">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:16px;padding:32px;border:1px solid #E5E7EB">
+            <tr><td style="padding-bottom:20px;font-size:18px;font-weight:700;color:#111827">${escapeHtml(PRODUCT_NAME)}</td></tr>
+            <tr><td style="font-size:20px;font-weight:700;padding-bottom:12px">${escapeHtml(input.title)}</td></tr>
+            <tr><td style="font-size:15px;line-height:24px;color:#374151;padding-bottom:20px">${escapeHtml(input.intro)}</td></tr>
+            ${cta}
+            ${footnote}
+            <tr><td style="padding-top:20px;color:#9CA3AF;font-size:12px">Sent by ${escapeHtml(PRODUCT_NAME)} — Less Waiting. More Living.</td></tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>`;
+}
+
+@Injectable()
+export class MailerService {
+  private readonly logger = new Logger('MailerService');
+  private readonly recentMessages: Array<MailSendInput & { at: string; id: string; simulated: boolean }> = [];
+
+  constructor(private readonly config: AppConfigService) {}
+
+  async send(input: MailSendInput): Promise<MailSendResult> {
+    const apiKey = this.config.email.apiKey;
+    if (!apiKey) {
+      const id = `sim_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
+      this.record(input, id, true);
+      this.logger.log(`[email:simulated] to=${input.to} subject="${input.subject}" tag=${input.tag ?? 'general'}`);
+      return { simulated: true, id };
+    }
+    try {
+      const res = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          from: this.config.email.from,
+          to: [input.to],
+          subject: input.subject,
+          text: input.text,
+          ...(input.html ? { html: input.html } : {}),
+        }),
+      });
+      if (!res.ok) {
+        const body = await res.text().catch(() => '');
+        throw new Error(`Email provider responded ${res.status}: ${body.slice(0, 300)}`);
+      }
+      const json = (await res.json().catch(() => ({}))) as { id?: string };
+      const id = json.id ?? `email_${Date.now().toString(36)}`;
+      this.record(input, id, false);
+      return { simulated: false, id };
+    } catch (err) {
+      this.record(input, 'failed', true);
+      this.logger.error(`[email:failed] to=${input.to} subject="${input.subject}"`, err instanceof Error ? err.message : String(err));
+      return { simulated: true, id: 'failed' };
+    }
+  }
+
+  recent(): ReadonlyArray<MailSendInput & { at: string; id: string; simulated: boolean }> {
+    return this.recentMessages;
+  }
+
+  clearRecent(): void {
+    this.recentMessages.length = 0;
+  }
+
+  private record(input: MailSendInput, id: string, simulated: boolean): void {
+    this.recentMessages.push({ ...input, id, simulated, at: new Date().toISOString() });
+    if (this.recentMessages.length > 100) this.recentMessages.splice(0, this.recentMessages.length - 100);
+  }
+}

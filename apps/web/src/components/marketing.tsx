@@ -1,0 +1,144 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+import { ArrowRight, Globe, Mail, Menu, X } from 'lucide-react';
+import { Logo } from './ui';
+
+function GithubMark({ className = 'h-4 w-4' }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden>
+      <path d="M12 .5C5.65.5.5 5.65.5 12a11.5 11.5 0 0 0 7.86 10.92c.58.1.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 2.87-.39c.97 0 1.95.13 2.87.39 2.19-1.49 3.15-1.18 3.15-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.84 1.18 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+    </svg>
+  );
+}
+
+export const CREATOR = {
+  github: 'https://github.com/theonlyRishabh',
+  email: 'rishabhgg2004@gmail.com',
+  portfolio: 'https://rish4bh.is-a.dev',
+} as const;
+
+export function SocialLinks({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
+  const base = 'group inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition';
+  const tone = dark
+    ? 'border-white/15 bg-white/5 text-white/80 hover:border-white/30 hover:bg-white/10 hover:text-white'
+    : 'border-slate-200 bg-white text-slate-600 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700';
+  return (
+    <div className={`flex flex-wrap items-center gap-2 ${className}`}>
+      <a href={CREATOR.github} target="_blank" rel="noopener noreferrer" className={`${base} ${tone}`} aria-label="Open Rishabh's GitHub profile" title="GitHub">
+        <GithubMark className="h-4 w-4" />
+        <span>GitHub</span>
+      </a>
+      <a href={`mailto:${CREATOR.email}`} className={`${base} ${tone}`} aria-label="Email Rishabh" title={CREATOR.email}>
+        <Mail className="h-4 w-4" />
+        <span>{CREATOR.email}</span>
+      </a>
+      <a href={CREATOR.portfolio} target="_blank" rel="noopener noreferrer" className={`${base} ${tone}`} aria-label="Open Rishabh's portfolio website" title="Portfolio">
+        <Globe className="h-4 w-4" />
+        <span>rish4bh.is-a.dev</span>
+      </a>
+    </div>
+  );
+}
+
+const links = [
+  { href: '/#features', label: 'Features' },
+  { href: '/#how-it-works', label: 'How it works' },
+  { href: '/pricing', label: 'Pricing' },
+  { href: '/contact', label: 'Contact' },
+];
+
+export function MarketingNav() {
+  const [open, setOpen] = useState(false);
+  return (
+    <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/85 backdrop-blur-xl">
+      <div className="container-page flex h-16 items-center justify-between">
+        <Link href="/" aria-label="QueueLess home">
+          <Logo />
+        </Link>
+        <nav className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-ink">
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="hidden items-center gap-2 md:flex">
+          <Link href="/login" className="btn-ghost btn-sm">
+            Sign in
+          </Link>
+          <Link href="/register" className="btn-primary btn-sm">
+            Start free <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+      {open && (
+        <div className="border-t border-slate-100 bg-white px-5 py-4 md:hidden">
+          <div className="flex flex-col gap-1">
+            {links.map((l) => (
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+                {l.label}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <Link href="/login" className="btn-secondary" onClick={() => setOpen(false)}>
+              Sign in
+            </Link>
+            <Link href="/register" className="btn-primary" onClick={() => setOpen(false)}>
+              Start free
+            </Link>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export function MarketingFooter() {
+  return (
+    <footer className="border-t border-slate-200 bg-slate-50/70">
+      <div className="container-page grid gap-10 py-12 md:grid-cols-4">
+        <div>
+          <Logo />
+          <p className="mt-3 max-w-xs text-sm text-slate-500">Virtual queues, live wait times and happy customers. Built for clinics, salons, banks and every business with a front desk.</p>
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Product</p>
+          <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <li><Link className="hover:text-ink" href="/#features">Features</Link></li>
+            <li><Link className="hover:text-ink" href="/pricing">Pricing</Link></li>
+            <li><Link className="hover:text-ink" href="/join/citycare-sonipat">Customer demo</Link></li>
+            <li><Link className="hover:text-ink" href="/display/citycare-sonipat-display">TV display demo</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Customers</p>
+          <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <li><Link className="hover:text-ink" href="/my-tickets">My tickets</Link></li>
+            <li><Link className="hover:text-ink" href="/help">Help &amp; FAQ</Link></li>
+            <li><Link className="hover:text-ink" href="/contact">Contact sales</Link></li>
+          </ul>
+        </div>
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Company</p>
+          <ul className="mt-3 space-y-2 text-sm text-slate-600">
+            <li><Link className="hover:text-ink" href="/privacy">Privacy policy</Link></li>
+            <li><Link className="hover:text-ink" href="/terms">Terms of service</Link></li>
+            <li><Link className="hover:text-ink" href="/login">Business sign in</Link></li>
+          </ul>
+        </div>
+      </div>
+      <div className="border-t border-slate-200 py-5">
+        <div className="container-page flex flex-col items-center justify-between gap-4 text-xs text-slate-500 lg:flex-row">
+          <span>© {new Date().getFullYear()} QueueLess. Built by Rishabh. All rights reserved.</span>
+          <SocialLinks />
+        </div>
+      </div>
+    </footer>
+  );
+}

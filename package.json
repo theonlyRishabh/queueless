@@ -1,0 +1,31 @@
+{
+  "name": "queueless",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QueueLess — Multi-tenant virtual queue management SaaS platform",
+  "packageManager": "pnpm@11.6.0",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "build:packages": "pnpm --filter @queueless/shared build && pnpm --filter @queueless/validation build && pnpm --filter @queueless/database generate && pnpm --filter @queueless/database build",
+    "build": "pnpm build:packages && pnpm --filter @queueless/api build && pnpm --filter @queueless/web build",
+    "dev:api": "pnpm --filter @queueless/api dev",
+    "dev:web": "pnpm --filter @queueless/web dev",
+    "db:migrate": "dotenv -e .env -- pnpm --filter @queueless/database migrate:dev",
+    "db:deploy": "dotenv -e .env -- pnpm --filter @queueless/database migrate:deploy",
+    "db:seed": "dotenv -e .env -- pnpm --filter @queueless/database seed",
+    "db:reset": "dotenv -e .env -- pnpm --filter @queueless/database reset",
+    "db:studio": "dotenv -e .env -- pnpm --filter @queueless/database studio",
+    "create:super-admin": "dotenv -e .env -- pnpm --filter @queueless/api create:super-admin",
+    "test": "pnpm --filter @queueless/shared test && pnpm --filter @queueless/validation test && pnpm --filter @queueless/api test",
+    "test:api": "dotenv -e .env -- pnpm --filter @queueless/api test",
+    "test:e2e": "pnpm --filter @queueless/web test:e2e",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint"
+  },
+  "devDependencies": {
+    "dotenv-cli": "8.0.0",
+    "typescript": "5.9.3"
+  }
+}
