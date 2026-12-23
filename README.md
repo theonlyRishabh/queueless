@@ -512,7 +512,7 @@ pnpm test:e2e
 - **Seed/demo** - `SEED_DEMO`, `DEMO_OWNER_EMAIL`, `DEMO_OWNER_PASSWORD`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`
 - **Optional** - `REDIS_URL` (Socket.IO Redis adapter + shared cache), reserved Google OAuth and storage variables
 
-The web app reads `NEXT_PUBLIC_API_URL`, `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_DEMO_MODE` from `apps/web/.env.local` (defaults are committed for local development). These are baked in at build time.
+The web app reads `NEXT_PUBLIC_API_URL` (API origin without `/api/v1`, e.g. `http://localhost:4000`), `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_DEMO_MODE` from `apps/web/.env.local`; local development defaults to `http://localhost:4000`, `http://localhost:3000` and demo mode off. These values are baked in at build time.
 
 ### Integrations in test mode
 

@@ -59,7 +59,7 @@ The web app reads build-time public variables from `apps/web/.env.local` (or `.e
 
 | Variable | Production guidance |
 | --- | --- |
-| `NEXT_PUBLIC_API_URL` | Public API base URL including `/api/v1`, e.g. `https://api.example.com/api/v1` (also used as the Socket.IO origin) |
+| `NEXT_PUBLIC_API_URL` | Public API origin without `/api/v1`, e.g. `https://api.example.com` (the web client appends `/api/v1` and uses the same origin for Socket.IO) |
 | `NEXT_PUBLIC_APP_URL` | Public web URL, e.g. `https://app.example.com` (used in invite links and share links) |
 | `NEXT_PUBLIC_DEMO_MODE` | `false` in production (hides one-click demo login buttons and test-mode billing hints) |
 
@@ -108,6 +108,19 @@ Create units that run `pnpm --filter @queueless/api start` and `pnpm --filter @q
 - Web: `GET /` (200) or any static route.
 - Configure the load balancer to check `/api/v1/health` for the API and `/` for the web app.
 
+### Deploying the web app to Vercel
+
+Only the Next.js web app is a fit for Vercel; the API, PostgreSQL and the outbox worker must run on a long-lived Node host (or container platform).
+
+- The repository root contains `vercel.json` with `framework: "nextjs"`, `installCommand: "pnpm install --frozen-lockfile"`, `buildCommand: "pnpm build:packages && pnpm --filter @queueless/web build"` and `outputDirectory: "apps/web/.next"`. Leave the Vercel project **Root Directory** at the repository root (empty/default) so this file is applied.
+- Configure these Project Environment Variables in Vercel (Production and Preview), then redeploy. They are inlined at build time, so changing them requires a new deployment:
+  - `NEXT_PUBLIC_API_URL` - public API origin without `/api/v1`, e.g. `https://api.example.com`.
+  - `NEXT_PUBLIC_APP_URL` - public web URL, e.g. `https://queueless.vercel.app` or your custom domain.
+  - `NEXT_PUBLIC_DEMO_MODE` - `false` in production.
+- On the API host, add the Vercel URL to `CORS_ORIGINS` and set `WEB_APP_URL` to it.
+- Session cookies (`ql_refresh`, `ql_access`) are `SameSite=Lax`, so when the web app and API are on different sites the browser will not send the refresh cookie on cross-site requests. For full session refresh, serve the web app and API under the same site (for example a custom domain with the API at `api.example.com` and `COOKIE_DOMAIN=.example.com`, or a reverse proxy that keeps `/api/v1` first-party). The access token in `Authorization` still works across origins until it expires.
+- Vercel deployment builds only run `pnpm build:packages` and the web build; API integration tests and database migrations are run in your own CI/pipeline.
+
 ## 5. Reverse proxy and TLS
 
 - Terminate TLS at the proxy and forward `X-Forwarded-For`/`X-Forwarded-Proto` (the API sets `trust proxy` to 1, so the first proxy hop is trusted).
@@ -136,7 +149,7 @@ location /api/ {
 }
 ```
 
-(If you proxy the API under a path other than `/api/v1`, update `NEXT_PUBLIC_API_URL` to match the externally reachable base URL ending in `/api/v1`. The simplest setup is a dedicated API subdomain such as `api.example.com` serving `/api/v1` and `/socket.io`.)
+(If you proxy the API under a different host/path, set `NEXT_PUBLIC_API_URL` to the externally reachable API origin without `/api/v1`; the web client appends `/api/v1`. The simplest setup is a dedicated API subdomain such as `api.example.com` serving `/api/v1` and `/socket.io`.)
 
 - Set `CORS_ORIGINS` to the exact web origin(s), `WEB_APP_URL` to the public web URL, and `COOKIE_SECURE=true` (plus `COOKIE_DOMAIN` if using a shared parent domain so the `ql_refresh` cookie is sent to the API).
 

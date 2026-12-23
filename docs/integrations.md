@@ -149,11 +149,11 @@ The following variables exist in `.env.example` for future use and are not wired
 `apps/web/.env.local` (or `.env.production` before building):
 
 ```env
-NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
+NEXT_PUBLIC_API_URL=http://localhost:4000
 NEXT_PUBLIC_APP_URL=http://localhost:3000
 NEXT_PUBLIC_DEMO_MODE=true
 ```
 
-- `NEXT_PUBLIC_API_URL` must include `/api/v1` and be the origin the browser can reach for both REST and Socket.IO (the client derives the socket origin from it).
+- `NEXT_PUBLIC_API_URL` is the API origin without `/api/v1` (the client appends `/api/v1`) and must be the origin the browser can reach for both REST and Socket.IO (the client derives the socket origin from it).
 - `NEXT_PUBLIC_DEMO_MODE=true` shows the one-click demo login buttons on `/login` and test-mode labels in billing. Set it to `false` in production.
 - These values are baked into the client bundle at build time, so rebuild after changing them.
