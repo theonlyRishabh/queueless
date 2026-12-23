@@ -112,7 +112,12 @@ Create units that run `pnpm --filter @queueless/api start` and `pnpm --filter @q
 
 Only the Next.js web app is a fit for Vercel; the API, PostgreSQL and the outbox worker must run on a long-lived Node host (or container platform).
 
-- The repository root contains `vercel.json` with `framework: "nextjs"`, `installCommand: "pnpm install --frozen-lockfile"`, `buildCommand: "pnpm build:packages && pnpm --filter @queueless/web build"` and `outputDirectory: "apps/web/.next"`. Leave the Vercel project **Root Directory** at the repository root (empty/default) so this file is applied.
+Two layouts are supported; pick one and keep the Vercel **Root Directory** consistent with it:
+
+- **Root Directory = repository root (default):** the root `vercel.json` sets `framework: "nextjs"`, `installCommand: "pnpm install --frozen-lockfile"`, `buildCommand: "pnpm build:packages && pnpm --filter @queueless/web build"` and `outputDirectory: "apps/web/.next"`. Vercel's framework detector reads the root `package.json`, so `next` is also declared in the root `devDependencies` (same version as `apps/web`); the actual Next.js runtime still resolves from `apps/web`.
+- **Root Directory = `apps/web`:** `apps/web/vercel.json` takes over and runs install/build from the repository root (`cd ../..`) with `outputDirectory: ".next"`.
+
+If a build still reports `NEXT_NO_VERSION`, verify the Root Directory setting matches one of these two layouts and that the root `package.json` still contains `next` for the repository-root layout.
 - Configure these Project Environment Variables in Vercel (Production and Preview), then redeploy. They are inlined at build time, so changing them requires a new deployment:
   - `NEXT_PUBLIC_API_URL` - public API origin without `/api/v1`, e.g. `https://api.example.com`.
   - `NEXT_PUBLIC_APP_URL` - public web URL, e.g. `https://queueless.vercel.app` or your custom domain.

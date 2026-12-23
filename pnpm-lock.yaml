@@ -11,6 +11,9 @@ importers:
       dotenv-cli:
         specifier: 8.0.0
         version: 8.0.0
+      next:
+        specifier: 16.5.3
+        version: 16.5.3(@playwright/test@1.66.1)(@types/node@26.6.12)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       typescript:
         specifier: 5.9.3
         version: 5.9.3
