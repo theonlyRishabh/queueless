@@ -41,3 +41,6 @@ Thumbs.db
 
 # Uploads
 uploads/
+
+.vercel
+.env*
