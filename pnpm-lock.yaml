@@ -12,6 +12,9 @@ importers:
         specifier: 6.9.15
         version: 6.9.15
     devDependencies:
+      '@types/nodemailer':
+        specifier: 6.4.17
+        version: 6.4.17
       dotenv-cli:
         specifier: 8.0.0
         version: 8.0.0
