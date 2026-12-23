@@ -1,6 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # Production image for the QueueLess API (NestJS + Prisma + Socket.IO).
 # Build context is the repository root (workspace packages are required).
+# CACHE_BUST: 2026-12-23-2
 
 FROM node:24-bookworm-slim AS build
 
