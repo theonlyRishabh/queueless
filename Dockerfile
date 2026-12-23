@@ -14,20 +14,11 @@ RUN npm install -g pnpm@11.6.0 --no-audit --no-fund
 
 WORKDIR /app
 
-# Workspace manifests first so dependency installation is cached independently of source.
-COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
-COPY apps/api/package.json apps/api/package.json
-COPY apps/web/package.json apps/web/package.json
-COPY packages/shared/package.json packages/shared/package.json
-COPY packages/validation/package.json packages/validation/package.json
-COPY packages/database/package.json packages/database/package.json
+# Copy ALL source files first (package.json + source), then install.
+# This avoids the COPY-after-install problem that wipes node_modules.
+COPY . .
 
 RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --frozen-lockfile
-
-COPY apps/api apps/api
-COPY packages/shared packages/shared
-COPY packages/validation packages/validation
-COPY packages/database packages/database
 
 RUN pnpm --filter @queueless/shared build \
   && pnpm --filter @queueless/validation build \
