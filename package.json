@@ -24,9 +24,28 @@
     "typecheck": "pnpm -r typecheck",
     "lint": "pnpm -r lint"
   },
+  "dependencies": {
+    "nodemailer": "6.9.15"
+  },
   "devDependencies": {
     "dotenv-cli": "8.0.0",
     "next": "16.5.3",
     "typescript": "5.9.3"
-  }
+  },
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theonlyRishabh/queueless.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/theonlyRishabh/queueless/issues"
+  },
+  "homepage": "https://github.com/theonlyRishabh/queueless#readme"
 }
