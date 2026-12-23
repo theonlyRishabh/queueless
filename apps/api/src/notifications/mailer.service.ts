@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import * as nodemailer from 'nodemailer';
 import { PRODUCT_NAME } from '@queueless/shared';
 import { AppConfigService } from '../core/config.service';
 
@@ -30,7 +31,6 @@ function escapeHtml(value: string): string {
     .replace(/"/g, '&quot;');
 }
 
-/** Simple, email-client-safe branded HTML layout. */
 export function emailLayout(input: EmailLayoutInput): string {
   const cta = input.cta
     ? `<tr><td style="padding:8px 0 24px 0"><a href="${escapeHtml(input.cta.url)}" style="display:inline-block;background:#635BFF;color:#ffffff;text-decoration:none;font-weight:600;font-size:15px;padding:13px 26px;border-radius:10px">${escapeHtml(input.cta.label)}</a></td></tr>`
@@ -63,10 +63,58 @@ export function emailLayout(input: EmailLayoutInput): string {
 export class MailerService {
   private readonly logger = new Logger('MailerService');
   private readonly recentMessages: Array<MailSendInput & { at: string; id: string; simulated: boolean }> = [];
+  private transporter: nodemailer.Transporter | null = null;
 
-  constructor(private readonly config: AppConfigService) {}
+  constructor(private readonly config: AppConfigService) {
+    this.initTransporter();
+  }
+
+  private initTransporter(): void {
+    const smtp = this.config.email.smtp;
+    this.logger.debug(`SMTP config: host=${smtp.host} user=${smtp.user} passLen=${smtp.pass?.length ?? 0} port=${smtp.port} secure=${smtp.secure}`);
+    if (smtp.host && smtp.user && smtp.pass) {
+      this.transporter = nodemailer.createTransport({
+        host: smtp.host,
+        port: smtp.port,
+        secure: smtp.secure,
+        auth: { user: smtp.user, pass: smtp.pass },
+      });
+      this.transporter.verify().catch((err) => {
+        this.logger.warn(`SMTP transport verification failed: ${err.message}`);
+      });
+      this.logger.log(`SMTP transport initialized: ${smtp.host}:${smtp.port}`);
+    } else {
+      this.logger.warn('SMTP transport NOT initialized (missing host/user/pass)');
+    }
+  }
 
   async send(input: MailSendInput): Promise<MailSendResult> {
+    if (this.transporter) {
+      return this.sendViaSmtp(input);
+    }
+    return this.sendViaResend(input);
+  }
+
+  private async sendViaSmtp(input: MailSendInput): Promise<MailSendResult> {
+    try {
+      const info = await this.transporter!.sendMail({
+        from: this.config.email.from,
+        to: input.to,
+        subject: input.subject,
+        text: input.text,
+        html: input.html,
+      });
+      const id = info.messageId ?? `smtp_${Date.now().toString(36)}`;
+      this.record(input, id, false);
+      return { simulated: false, id };
+    } catch (err) {
+      this.record(input, 'failed', true);
+      this.logger.error(`[email:smtp:failed] to=${input.to} subject="${input.subject}"`, err instanceof Error ? err.message : String(err));
+      return { simulated: true, id: 'failed' };
+    }
+  }
+
+  private async sendViaResend(input: MailSendInput): Promise<MailSendResult> {
     const apiKey = this.config.email.apiKey;
     if (!apiKey) {
       const id = `sim_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 8)}`;
@@ -96,7 +144,7 @@ export class MailerService {
       return { simulated: false, id };
     } catch (err) {
       this.record(input, 'failed', true);
-      this.logger.error(`[email:failed] to=${input.to} subject="${input.subject}"`, err instanceof Error ? err.message : String(err));
+      this.logger.error(`[email:resend:failed] to=${input.to} subject="${input.subject}"`, err instanceof Error ? err.message : String(err));
       return { simulated: true, id: 'failed' };
     }
   }
