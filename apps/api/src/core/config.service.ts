@@ -39,9 +39,26 @@ export class AppConfigService {
   readonly outboxPollIntervalMs = Math.max(50, num(process.env.OUTBOX_POLL_INTERVAL_MS, 750));
   readonly redisUrl = process.env.REDIS_URL || null;
 
-  readonly email = {
+  readonly email: {
+    apiKey: string | null;
+    from: string;
+    smtp: {
+      host: string | null;
+      port: number;
+      user: string | null;
+      pass: string | null;
+      secure: boolean;
+    };
+  } = {
     apiKey: process.env.EMAIL_PROVIDER_API_KEY || null,
     from: process.env.EMAIL_FROM || 'QueueLess <no-reply@queueless.app>',
+    smtp: {
+      host: process.env.SMTP_HOST || null,
+      port: num(process.env.SMTP_PORT, 587),
+      user: process.env.SMTP_USER || null,
+      pass: process.env.SMTP_PASS || null,
+      secure: bool(process.env.SMTP_SECURE, false),
+    },
   };
   readonly whatsapp = {
     accessToken: process.env.WHATSAPP_ACCESS_TOKEN || null,

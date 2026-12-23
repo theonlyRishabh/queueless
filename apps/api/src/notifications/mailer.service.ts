@@ -79,7 +79,7 @@ export class MailerService {
         secure: smtp.secure,
         auth: { user: smtp.user, pass: smtp.pass },
       });
-      this.transporter.verify().catch((err) => {
+      this.transporter.verify().catch((err: Error) => {
         this.logger.warn(`SMTP transport verification failed: ${err.message}`);
       });
       this.logger.log(`SMTP transport initialized: ${smtp.host}:${smtp.port}`);
