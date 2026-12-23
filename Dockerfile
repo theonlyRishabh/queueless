@@ -18,7 +18,7 @@ WORKDIR /app
 # This avoids the COPY-after-install problem that wipes node_modules.
 COPY . .
 
-RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --frozen-lockfile
+RUN echo "Building commit ${RENDER_GIT_COMMIT}" && pnpm install --no-frozen-lockfile
 
 RUN pnpm --filter @queueless/shared build \
   && pnpm --filter @queueless/validation build \
