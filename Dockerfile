@@ -10,7 +10,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends openssl ca-certificates \
   && rm -rf /var/lib/apt/lists/*
 
-RUN npm install -g pnpm@11.6.0 --no-audit --no-fund
+RUN npm install -g pnpm@11.6.0 @types/nodemailer@6.4.17 --no-audit --no-fund
 
 WORKDIR /app
 
