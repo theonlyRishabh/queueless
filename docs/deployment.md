@@ -61,7 +61,6 @@ The web app reads build-time public variables from `apps/web/.env.local` (or `.e
 | --- | --- |
 | `NEXT_PUBLIC_API_URL` | Public API origin without `/api/v1`, e.g. `https://api.example.com` (the web client appends `/api/v1` and uses the same origin for Socket.IO) |
 | `NEXT_PUBLIC_APP_URL` | Public web URL, e.g. `https://app.example.com` (used in invite links and share links) |
-| `NEXT_PUBLIC_DEMO_MODE` | `false` in production (hides one-click demo login buttons and test-mode billing hints) |
 
 `NEXT_PUBLIC_*` values are inlined at build time: set them **before** running `pnpm --filter @queueless/web build`.
 
@@ -121,7 +120,6 @@ If a build still reports `NEXT_NO_VERSION`, verify the Root Directory setting ma
 - Configure these Project Environment Variables in Vercel (Production and Preview), then redeploy. They are inlined at build time, so changing them requires a new deployment:
   - `NEXT_PUBLIC_API_URL` - public API origin without `/api/v1`, e.g. `https://api.example.com`.
   - `NEXT_PUBLIC_APP_URL` - public web URL, e.g. `https://queueless.vercel.app` or your custom domain.
-  - `NEXT_PUBLIC_DEMO_MODE` - `false` in production.
 - On the API host, add the Vercel URL to `CORS_ORIGINS` and set `WEB_APP_URL` to it.
 - Session cookies (`ql_refresh`, `ql_access`) are `SameSite=Lax`, so when the web app and API are on different sites the browser will not send the refresh cookie on cross-site requests. For full session refresh, serve the web app and API under the same site (for example a custom domain with the API at `api.example.com` and `COOKIE_DOMAIN=.example.com`, or a reverse proxy that keeps `/api/v1` first-party). The access token in `Authorization` still works across origins until it expires.
 - Vercel deployment builds only run `pnpm build:packages` and the web build; API integration tests and database migrations are run in your own CI/pipeline.
@@ -174,7 +172,7 @@ location /api/ {
 - [ ] Runtime database user is `queueless_app` (no superuser, no `BYPASSRLS`), and RLS is enabled by migration.
 - [ ] `CORS_ORIGINS` restricted to real web origins; cookies `Secure` and scoped correctly.
 - [ ] HTTPS everywhere (web + API), WebSocket upgrade forwarding verified.
-- [ ] `NEXT_PUBLIC_DEMO_MODE=false`, `NEXT_PUBLIC_API_URL`/`NEXT_PUBLIC_APP_URL` set before `pnpm build`.
+- [ ] `NEXT_PUBLIC_API_URL`/`NEXT_PUBLIC_APP_URL` set before `pnpm build`.
 - [ ] Razorpay keys + webhook secret configured and the webhook URL registered in Razorpay (`https://api.example.com/api/v1/billing/webhook/razorpay`).
 - [ ] Notification provider credentials configured for the channels you want live; verify delivery log shows `SENT` rather than `SIMULATED`.
 - [ ] Redis provisioned if running more than one API instance or if you want cross-instance realtime.

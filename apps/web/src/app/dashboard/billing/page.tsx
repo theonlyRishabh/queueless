@@ -166,7 +166,6 @@ export default function BillingPage() {
               {currentPlan.priceMonthlyInPaise === 0 ? 'Free forever' : `${formatCurrency(sub.billingCycle === 'YEARLY' ? currentPlan.priceYearlyInPaise : currentPlan.priceMonthlyInPaise)} / ${sub.billingCycle === 'YEARLY' ? 'year' : 'month'}`}
               {' · '}Current period ends {formatDate(sub.currentPeriodEnd)}
             </p>
-            {activeMembership?.demoMode && <p className="mt-1 text-xs text-white/50">Demo workspace: plan changes are simulated and no money moves.</p>}
           </div>
           <div className="flex shrink-0 gap-2">
             {sub.cancelAtPeriodEnd ? (

@@ -1,27 +1,30 @@
 'use client';
 
 import { useEffect } from 'react';
+import Image from 'next/image';
 import { X, Loader2, Inbox, ChevronLeft, ChevronRight, AlertTriangle } from 'lucide-react';
 import { cn, statusBadgeClass, titleCase } from '@/lib/format';
 
 export function Logo({ dark = false, compact = false }: { dark?: boolean; compact?: boolean }) {
+  if (compact) {
+    return (
+      <Image
+        src="/queueless-mark.png"
+        alt="QueueLess"
+        width={128}
+        height={128}
+        className={cn('h-9 w-9 object-contain', dark && '[filter:brightness(0)_invert(1)]')}
+      />
+    );
+  }
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <span className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 shadow-glow">
-        <svg viewBox="0 0 24 24" className="h-5 w-5 text-white" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M4 7h9" />
-          <path d="M4 12h6" />
-          <path d="M4 17h4" />
-          <path d="M15 7l2.5 2.5L22 5" />
-          <circle cx="17.5" cy="15" r="3.2" />
-        </svg>
-      </span>
-      {!compact && (
-        <span className={cn('text-lg font-bold tracking-tight', dark ? 'text-white' : 'text-ink')}>
-          Queue<span className="text-brand-500">Less</span>
-        </span>
-      )}
-    </span>
+    <Image
+      src="/queueless-logo.png"
+      alt="QueueLess"
+      width={600}
+      height={155}
+      className={cn('h-9 w-auto object-contain', dark && '[filter:brightness(0)_invert(1)]')}
+    />
   );
 }
 

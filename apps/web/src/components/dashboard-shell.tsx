@@ -81,7 +81,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const qc = useQueryClient();
   const toast = useToast();
-  const { user, memberships, activeOrgId, activeMembership, setActiveOrgId, logout, can, isOwner } = useAuth();
+  const { user, memberships, activeOrgId, activeMembership, setActiveOrgId, logout, can } = useAuth();
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [bellOpen, setBellOpen] = useState(false);
   const bellRef = useRef<HTMLDivElement>(null);
@@ -181,7 +181,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       <div className="border-t border-slate-100 p-3">
         <div className="rounded-xl bg-slate-50 p-3">
           <p className="truncate text-sm font-semibold text-ink">{activeMembership?.organizationName}</p>
-          <p className="mt-0.5 text-xs text-slate-500">{activeMembership?.title || activeMembership?.role.replace('_', ' ').toLowerCase()} {activeMembership?.demoMode ? '· Demo workspace' : ''}</p>
+          <p className="mt-0.5 text-xs text-slate-500">{activeMembership?.title || activeMembership?.role.replace('_', ' ').toLowerCase()}</p>
         </div>
       </div>
     </div>
@@ -228,9 +228,6 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
 
           <div className="flex items-center gap-1.5 sm:gap-3">
-            {isOwner && activeMembership?.demoMode && (
-              <Link href="/join/citycare-sonipat" target="_blank" className="btn-secondary btn-sm hidden md:inline-flex">Customer demo</Link>
-            )}
             <div className="relative" ref={bellRef}>
               <button
                 onClick={() => setBellOpen((v) => !v)}

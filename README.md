@@ -481,12 +481,12 @@ Runs 37 integration tests across `auth`, `queue`, `tenant-isolation` and `billin
 
 ### End-to-end tests
 
-Playwright specs live in `apps/web/e2e` (10 tests):
+Playwright specs live in `apps/web/e2e` (9 tests):
 
 - marketing site, pricing, contact form and creator links (`marketing.spec.ts`)
 - owner login, live queue console with a walk-in token, notifications/billing/support/settings, every dashboard section, super-admin guard (`owner-dashboard.spec.ts`)
 - customer join, ticket tracking, cancel, My tickets, TV display and help (`customer-portal.spec.ts`)
-- super admin login, every console section, organization detail modal, demo quick sign-in (`super-admin.spec.ts`)
+- super admin login, every console section, organization detail modal (`super-admin.spec.ts`)
 
 ```powershell
 # one-time browser download for the pinned Playwright version
@@ -512,7 +512,7 @@ pnpm test:e2e
 - **Seed/demo** - `SEED_DEMO`, `DEMO_OWNER_EMAIL`, `DEMO_OWNER_PASSWORD`, `SUPER_ADMIN_EMAIL`, `SUPER_ADMIN_PASSWORD`
 - **Optional** - `REDIS_URL` (Socket.IO Redis adapter + shared cache), reserved Google OAuth and storage variables
 
-The web app reads `NEXT_PUBLIC_API_URL` (API origin without `/api/v1`, e.g. `http://localhost:4000`), `NEXT_PUBLIC_APP_URL` and `NEXT_PUBLIC_DEMO_MODE` from `apps/web/.env.local`; local development defaults to `http://localhost:4000`, `http://localhost:3000` and demo mode off. These values are baked in at build time.
+The web app reads `NEXT_PUBLIC_API_URL` (API origin without `/api/v1`, e.g. `http://localhost:4000`) and `NEXT_PUBLIC_APP_URL` from `apps/web/.env.local`; local development defaults to `http://localhost:4000` and `http://localhost:3000`. These values are baked in at build time.
 
 ### Integrations in test mode
 

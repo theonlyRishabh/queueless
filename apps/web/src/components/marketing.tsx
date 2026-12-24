@@ -20,7 +20,7 @@ export const CREATOR = {
 } as const;
 
 export function SocialLinks({ dark = false, className = '' }: { dark?: boolean; className?: string }) {
-  const base = 'group inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition';
+  const base = 'group inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition duration-200';
   const tone = dark
     ? 'border-white/15 bg-white/5 text-white/80 hover:border-white/30 hover:bg-white/10 hover:text-white'
     : 'border-slate-200 bg-white text-slate-600 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700';
@@ -52,14 +52,14 @@ const links = [
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/60 bg-white/85 backdrop-blur-xl">
-      <div className="container-page flex h-16 items-center justify-between">
-        <Link href="/" aria-label="QueueLess home">
+    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 shadow-[0_1px_0_rgba(15,23,42,0.03)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
+      <div className="container-page flex h-16 items-center justify-between gap-4">
+        <Link href="/" aria-label="QueueLess home" className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-ink">
+            <Link key={l.href} href={l.href} className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-600 transition duration-200 hover:bg-slate-100 hover:text-ink">
               {l.label}
             </Link>
           ))}
@@ -72,7 +72,13 @@ export function MarketingNav() {
             Start free <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
-        <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 md:hidden" onClick={() => setOpen((v) => !v)} aria-label="Toggle menu">
+        <button
+          type="button"
+          className="cursor-pointer rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 md:hidden"
+          onClick={() => setOpen((v) => !v)}
+          aria-label="Toggle menu"
+          aria-expanded={open}
+        >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
@@ -80,7 +86,7 @@ export function MarketingNav() {
         <div className="border-t border-slate-100 bg-white px-5 py-4 md:hidden">
           <div className="flex flex-col gap-1">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
                 {l.label}
               </Link>
             ))}
@@ -101,39 +107,38 @@ export function MarketingNav() {
 
 export function MarketingFooter() {
   return (
-    <footer className="border-t border-slate-200 bg-slate-50/70">
+    <footer className="border-t border-slate-200/80 bg-gradient-to-b from-white to-slate-50/80">
       <div className="container-page grid gap-10 py-12 md:grid-cols-4">
         <div>
           <Logo />
-          <p className="mt-3 max-w-xs text-sm text-slate-500">Virtual queues, live wait times and happy customers. Built for clinics, salons, banks and every business with a front desk.</p>
+          <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">Virtual queues, live wait times and happy customers. Built for clinics, salons, banks and every business with a front desk.</p>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Product</p>
-          <ul className="mt-3 space-y-2 text-sm text-slate-600">
-            <li><Link className="hover:text-ink" href="/#features">Features</Link></li>
-            <li><Link className="hover:text-ink" href="/pricing">Pricing</Link></li>
-            <li><Link className="hover:text-ink" href="/join/citycare-sonipat">Customer demo</Link></li>
-            <li><Link className="hover:text-ink" href="/display/citycare-sonipat-display">TV display demo</Link></li>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Product</p>
+          <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
+            <li><Link className="transition-colors hover:text-ink" href="/#features">Features</Link></li>
+            <li><Link className="transition-colors hover:text-ink" href="/#how-it-works">How it works</Link></li>
+            <li><Link className="transition-colors hover:text-ink" href="/pricing">Pricing</Link></li>
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Customers</p>
-          <ul className="mt-3 space-y-2 text-sm text-slate-600">
-            <li><Link className="hover:text-ink" href="/my-tickets">My tickets</Link></li>
-            <li><Link className="hover:text-ink" href="/help">Help &amp; FAQ</Link></li>
-            <li><Link className="hover:text-ink" href="/contact">Contact sales</Link></li>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Customers</p>
+          <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
+            <li><Link className="transition-colors hover:text-ink" href="/my-tickets">My tickets</Link></li>
+            <li><Link className="transition-colors hover:text-ink" href="/help">Help &amp; FAQ</Link></li>
+            <li><Link className="transition-colors hover:text-ink" href="/contact">Contact sales</Link></li>
           </ul>
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Company</p>
-          <ul className="mt-3 space-y-2 text-sm text-slate-600">
-            <li><Link className="hover:text-ink" href="/privacy">Privacy policy</Link></li>
-            <li><Link className="hover:text-ink" href="/terms">Terms of service</Link></li>
-            <li><Link className="hover:text-ink" href="/login">Business sign in</Link></li>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Company</p>
+          <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
+            <li><Link className="transition-colors hover:text-ink" href="/privacy">Privacy policy</Link></li>
+            <li><Link className="transition-colors hover:text-ink" href="/terms">Terms of service</Link></li>
+            <li><Link className="transition-colors hover:text-ink" href="/login">Business sign in</Link></li>
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-200 py-5">
+      <div className="border-t border-slate-200/80 py-5">
         <div className="container-page flex flex-col items-center justify-between gap-4 text-xs text-slate-500 lg:flex-row">
           <span>© {new Date().getFullYear()} QueueLess. Built by Rishabh. All rights reserved.</span>
           <SocialLinks />

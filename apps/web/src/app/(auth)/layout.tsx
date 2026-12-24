@@ -15,18 +15,13 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
           </Link>
         </div>
         <div className="relative max-w-md">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/80">Queue management, simplified</span>
-          <h2 className="mt-5 text-3xl font-bold leading-tight tracking-tight">Turn waiting lines into calm, predictable service.</h2>
-          <ul className="mt-7 space-y-3 text-sm text-white/75">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white/85">Queue management, simplified</span>
+          <h2 className="mt-5 text-[2rem] font-extrabold leading-[1.1] tracking-[-0.03em]">Turn waiting lines into calm, predictable service.</h2>
+          <ul className="mt-7 space-y-3.5 text-sm leading-relaxed text-white/75">
             <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />QR check-in with live wait estimates for every customer</li>
             <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />A fast staff console with call-next, counters and priorities</li>
             <li className="flex items-start gap-2.5"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />TV displays, WhatsApp/SMS updates and branch analytics</li>
           </ul>
-          <div className="mt-9 rounded-2xl border border-white/10 bg-white/5 p-4 text-xs text-white/70">
-            <p className="font-semibold text-white">Demo workspace</p>
-            <p className="mt-1.5 font-mono">owner@citycare.dev · DemoPass!234</p>
-            <p className="mt-1 font-mono">admin@queueless.app · SuperAdmin!234</p>
-          </div>
         </div>
         <div className="relative space-y-3">
           <SocialLinks dark />

@@ -1,7 +1,6 @@
 export const API_ORIGIN = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
 export const API_BASE = `${API_ORIGIN}/api/v1`;
 export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000').replace(/\/$/, '');
-export const DEMO_MODE = process.env.NEXT_PUBLIC_DEMO_MODE === 'true';
 
 export const TOKEN_KEY = 'ql_token';
 export const ORG_KEY = 'ql_org';

@@ -78,8 +78,8 @@ const personas = [
     tag: 'For customers',
     title: 'Wait anywhere, arrive on time',
     points: ['Join from a QR scan in 15 seconds', 'Track position and ETA live from the phone', 'Get notified before the turn is called', 'Cancel with one tap if plans change'],
-    href: '/join/citycare-sonipat',
-    cta: 'Try the customer portal',
+    href: '/my-tickets',
+    cta: 'View my tickets',
     accent: 'from-brand-500 to-brand-700',
   },
   {
@@ -190,68 +190,46 @@ export default function LandingPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-white">
-        <div className="pointer-events-none absolute inset-0 bg-grid opacity-60 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className="pointer-events-none absolute -left-32 top-10 h-72 w-72 rounded-full bg-brand-300/30 blur-3xl" />
-        <div className="pointer-events-none absolute -right-24 top-40 h-80 w-80 rounded-full bg-teal-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-[500px] opacity-60 sm:h-[88%] sm:opacity-100">
-          <ParticleRays
-            className="h-full w-full"
-            color="#635BFF"
-            particleColor="#14B8A6"
-            lightMode
-            intensity={0.82}
-            rayCount={10}
-            spread={1}
-            length={1}
-            originX={0.68}
-            angle={-4}
-            particleCount={7000}
-            particleSize={1}
-            speed={0.8}
-            sparkle={0.9}
-            intro
-            introDuration={1.8}
-            style={{
-              maskImage: 'linear-gradient(to bottom, #000 0%, #000 56%, transparent 96%)',
-              WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 56%, transparent 96%)',
-            }}
-          />
+      <section className="relative overflow-hidden bg-[#060405] text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,rgba(255,59,48,0.2),transparent_62%)]" />
+        <div className="pointer-events-none absolute inset-0">
+          <ParticleRays className="h-full w-full" />
         </div>
-        <div className="container-page relative grid items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:pt-20">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#060405]" />
+        <div className="container-page relative grid items-center gap-14 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-20">
           <div>
-            <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="eyebrow">
-              <Sparkles className="h-3.5 w-3.5" /> Virtual queue management
+            <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="eyebrow border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-sm">
+              <Sparkles className="h-3.5 w-3.5 text-rose-300" /> Virtual queue management
             </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05 }}
-              className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]"
+              className="mt-5 text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem]"
             >
               Your customers hate lines.
-              <span className="block bg-gradient-to-r from-brand-600 via-brand-500 to-teal-500 bg-clip-text text-transparent">Give them their time back.</span>
+              <span className="block bg-gradient-to-r from-rose-300 via-orange-200 to-amber-200 bg-clip-text pb-1 text-transparent">Give them their time back.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.12 }} className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+            <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.12 }} className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
               QueueLess turns your waiting room into a live virtual queue. Customers join by QR, wait wherever they like and walk in exactly when their token is called. Your staff get a fast, joyful console.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.18 }} className="mt-8 flex flex-wrap items-center gap-3">
               <Link href="/register" className="btn-primary btn-lg">
                 Start free <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/join/citycare-sonipat" className="btn-secondary btn-lg">
-                See a live queue
+              <Link href="#how-it-works" className="btn btn-lg border border-white/15 bg-white/10 text-white backdrop-blur-sm hover:border-white/25 hover:bg-white/15">
+                See how it works
               </Link>
             </motion.div>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-500">
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> Free forever plan</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> No credit card</span>
-              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-500" /> Live in 10 minutes</span>
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Free forever plan</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> No credit card</span>
+              <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Live in 10 minutes</span>
             </div>
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="relative mx-auto w-full max-w-md">
-            <div className="relative rounded-[2rem] border border-slate-200/80 bg-white p-5 shadow-lift">
+            <div className="relative rounded-[2rem] border border-white/15 bg-white p-5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1 ring-black/20">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-sm font-bold text-emerald-700">CC</div>
@@ -307,18 +285,18 @@ export default function LandingPage() {
         </div>
 
         <div className="container-page relative pb-14">
-          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-slate-200/70 bg-white/80 p-6 shadow-card backdrop-blur sm:grid-cols-4">
+          <div className="grid grid-cols-2 gap-4 rounded-2xl border border-white/10 bg-white/[0.05] p-6 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.9)] backdrop-blur-xl sm:grid-cols-4">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
-                <p className="text-2xl font-extrabold tracking-tight text-ink sm:text-3xl">{s.value}</p>
-                <p className="mt-1 text-xs text-slate-500 sm:text-sm">{s.label}</p>
+                <p className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{s.value}</p>
+                <p className="mt-1 text-xs text-slate-400 sm:text-sm">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section aria-label="QueueLess highlights" className="relative overflow-hidden bg-white">
+      <section aria-label="QueueLess highlights" className="relative overflow-hidden border-y border-slate-100 bg-white">
         <div className="relative w-full overflow-hidden" style={{ aspectRatio: '1200 / 200' }}>
           <TextLoop
             text="Join from your phone, watch your place live, walk in when you're called, skip the waiting line"
@@ -376,11 +354,11 @@ export default function LandingPage() {
           </div>
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
-              <div key={f.title} className="card group p-6 transition hover:-translate-y-0.5 hover:shadow-lift">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition group-hover:bg-brand-500 group-hover:text-white">
+              <div key={f.title} className="card group p-6 transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition duration-200 group-hover:bg-brand-500 group-hover:text-white group-hover:shadow-glow">
                   <f.icon className="h-5 w-5" />
                 </div>
-                <h3 className="mt-4 font-bold text-ink">{f.title}</h3>
+                <h3 className="mt-4 text-[15px] font-bold text-ink">{f.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.body}</p>
               </div>
             ))}
@@ -397,10 +375,10 @@ export default function LandingPage() {
           </div>
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {steps.map((s) => (
-              <div key={s.n} className="card relative p-6">
+              <div key={s.n} className="card relative p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lift">
                 <span className="absolute right-5 top-5 text-4xl font-extrabold tracking-tight text-slate-100">{s.n}</span>
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white"><s.icon className="h-5 w-5" /></div>
-                <h3 className="mt-4 font-bold text-ink">{s.title}</h3>
+                <h3 className="mt-4 text-[15px] font-bold text-ink">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.body}</p>
               </div>
             ))}
@@ -467,7 +445,7 @@ export default function LandingPage() {
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full text-emerald-500" />
                 </span>
-                Live sample data
+                Live queue view
               </span>
             </div>
           </div>
@@ -520,54 +498,6 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="pb-20">
-        <div className="container-page">
-          <div className="relative overflow-hidden rounded-3xl bg-ink px-6 py-10 text-white sm:px-10">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-500/30 blur-3xl" />
-            <div className="pointer-events-none absolute inset-0 opacity-80">
-              <ParticleRays
-                className="h-full w-full"
-                color="#8A80FF"
-                particleColor="#5EEAD4"
-                intensity={0.9}
-                rayCount={9}
-                originX={0.82}
-                angle={-6}
-                particleCount={6000}
-                particleSize={1}
-                speed={0.7}
-                intro
-                introDuration={1.6}
-                style={{
-                  maskImage: 'linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%)',
-                  WebkitMaskImage: 'linear-gradient(to bottom, #000 0%, #000 68%, transparent 100%)',
-                }}
-              />
-            </div>
-            <div className="relative grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
-              <div>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/80">Try the demo workspace</span>
-                <h2 className="mt-4 text-3xl font-bold tracking-tight">Kick the tyres before you sign up</h2>
-                <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/70">The seeded City Care Clinic workspace is fully interactive: join a queue as a customer, call tokens from the staff console and watch the TV display update live.</p>
-                <div className="mt-6 flex flex-wrap gap-3">
-                  <Link href="/login" className="btn-primary">Open demo dashboard</Link>
-                  <Link href="/join/citycare-sonipat" className="btn border border-white/20 bg-white/10 text-white hover:bg-white/20">Join as a customer</Link>
-                  <Link href="/display/citycare-sonipat-display" className="btn border border-white/20 bg-white/10 text-white hover:bg-white/20">View TV display</Link>
-                </div>
-              </div>
-              <div className="rounded-2xl border border-white/10 bg-white/5 p-5 font-mono text-xs leading-relaxed text-white/80 backdrop-blur-sm">
-                <p><span className="text-white/40"># business owner</span></p>
-                <p>owner@citycare.dev</p>
-                <p>DemoPass!234</p>
-                <p className="mt-3"><span className="text-white/40"># platform super admin</span></p>
-                <p>admin@queueless.app</p>
-                <p>SuperAdmin!234</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="industries" className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 via-white to-white py-20">
         <div className="container-page relative">
           <div className="mx-auto max-w-2xl text-center">
@@ -596,7 +526,7 @@ export default function LandingPage() {
         <div className="container-page relative mt-4">
           <div className="flex flex-wrap justify-center gap-2.5">
             {industries.map((i) => (
-              <span key={i} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600">{i}</span>
+              <span key={i} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition duration-200 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700">{i}</span>
             ))}
           </div>
         </div>
@@ -604,7 +534,7 @@ export default function LandingPage() {
 
       <section className="py-20">
         <div className="container-page">
-          <div className="card relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-teal-50 p-8 sm:p-12">
+          <div className="card relative overflow-hidden border-brand-100 bg-gradient-to-br from-brand-50 via-white to-teal-50 p-8 shadow-lift sm:p-12">
             <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-brand-200/40 blur-3xl" />
             <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
               <div className="text-center lg:text-left">

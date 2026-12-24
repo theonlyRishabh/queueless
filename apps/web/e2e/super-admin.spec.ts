@@ -40,11 +40,4 @@ test.describe('Super admin console', () => {
     await page.keyboard.press('Escape');
     await expect(page.getByRole('dialog')).toHaveCount(0);
   });
-
-  test('demo quick sign-in buttons work from the login page', async ({ page }) => {
-    await page.goto('/login');
-    await page.getByRole('button', { name: 'Super admin' }).click();
-    await page.waitForURL('**/super-admin', { timeout: 20_000 });
-    await expect(page.getByRole('heading', { name: 'Platform overview', exact: true })).toBeVisible();
-  });
 });
