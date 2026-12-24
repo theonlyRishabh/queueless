@@ -23,7 +23,7 @@ import { formatCurrency, formatDateTime, relativeTime } from '@/lib/format';
 import type { PlatformAnalytics, PlatformOverview } from '@/lib/platform';
 import { ErrorBanner, PageHeader, SkeletonRows, StatCard, StatusPill } from '@/components/ui';
 
-const PIE_COLORS = ['#635BFF', '#14B8A6', '#F59E0B', '#EC4899', '#0EA5E9', '#8B5CF6'];
+const PIE_COLORS = ['#3565F2', '#14B8A6', '#F59E0B', '#EC4899', '#0EA5E9', '#8B5CF6'];
 
 export default function SuperAdminOverviewPage() {
   const [days, setDays] = useState(30);
@@ -58,9 +58,9 @@ export default function SuperAdminOverviewPage() {
 
           <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-lg font-bold text-ink">Growth & usage</h2>
-            <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
+            <div className="inline-flex rounded-xl border border-slate-200 bg-panel p-1">
               {[7, 30, 90, 180].map((d) => (
-                <button key={d} onClick={() => setDays(d)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${days === d ? 'bg-ink text-white' : 'text-slate-600 hover:text-ink'}`}>{d} days</button>
+                <button key={d} onClick={() => setDays(d)} className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${days === d ? 'bg-brand-500 text-white' : 'text-slate-600 hover:text-ink'}`}>{d} days</button>
               ))}
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function SuperAdminOverviewPage() {
 
           <div className="mb-6 grid gap-4 lg:grid-cols-2">
             <div className="card p-5">
-              <div className="mb-3 flex items-center gap-2"><TrendingUp className="h-4 w-4 text-brand-500" /><h3 className="font-bold text-ink">Tokens per day</h3><span className="ml-auto text-xs text-slate-400">last {days} days</span></div>
+              <div className="mb-3 flex items-center gap-2"><TrendingUp className="h-4 w-4 text-brand-400" /><h3 className="font-bold text-ink">Tokens per day</h3><span className="ml-auto text-xs text-slate-400">last {days} days</span></div>
               {analyticsQuery.isLoading || !a ? (
                 <SkeletonRows rows={4} />
               ) : (
@@ -78,19 +78,19 @@ export default function SuperAdminOverviewPage() {
                     <AreaChart data={a.tokensByDay} margin={{ top: 5, right: 5, left: -18, bottom: 0 }}>
                       <defs>
                         <linearGradient id="saTokens" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#635BFF" stopOpacity={0.35} />
-                          <stop offset="100%" stopColor="#635BFF" stopOpacity={0} />
+                          <stop offset="0%" stopColor="#3565F2" stopOpacity={0.35} />
+                          <stop offset="100%" stopColor="#3565F2" stopOpacity={0} />
                         </linearGradient>
                         <linearGradient id="saCompleted" x1="0" y1="0" x2="0" y2="1">
                           <stop offset="0%" stopColor="#14B8A6" stopOpacity={0.3} />
                           <stop offset="100%" stopColor="#14B8A6" stopOpacity={0} />
                         </linearGradient>
                       </defs>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#EEF0F4" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#22304B" vertical={false} />
                       <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#94A3B8' }} tickFormatter={(v: string) => v.slice(5)} tickLine={false} axisLine={false} minTickGap={28} />
                       <YAxis tick={{ fontSize: 10, fill: '#94A3B8' }} tickLine={false} axisLine={false} allowDecimals={false} />
-                      <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
-                      <Area type="monotone" dataKey="total" name="Issued" stroke="#635BFF" strokeWidth={2} fill="url(#saTokens)" />
+                      <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
+                      <Area type="monotone" dataKey="total" name="Issued" stroke="#3565F2" strokeWidth={2} fill="url(#saTokens)" />
                       <Area type="monotone" dataKey="completed" name="Completed" stroke="#14B8A6" strokeWidth={2} fill="url(#saCompleted)" />
                     </AreaChart>
                   </ResponsiveContainer>
@@ -99,18 +99,18 @@ export default function SuperAdminOverviewPage() {
             </div>
 
             <div className="card p-5">
-              <div className="mb-3 flex items-center gap-2"><Users className="h-4 w-4 text-brand-500" /><h3 className="font-bold text-ink">New signups per day</h3><span className="ml-auto text-xs text-slate-400">last {days} days</span></div>
+              <div className="mb-3 flex items-center gap-2"><Users className="h-4 w-4 text-brand-400" /><h3 className="font-bold text-ink">New signups per day</h3><span className="ml-auto text-xs text-slate-400">last {days} days</span></div>
               {analyticsQuery.isLoading || !a ? (
                 <SkeletonRows rows={4} />
               ) : (
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={a.signupsByDay} margin={{ top: 5, right: 5, left: -22, bottom: 0 }}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#EEF0F4" vertical={false} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#22304B" vertical={false} />
                       <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#94A3B8' }} tickFormatter={(v: string) => v.slice(5)} tickLine={false} axisLine={false} minTickGap={28} />
                       <YAxis tick={{ fontSize: 10, fill: '#94A3B8' }} tickLine={false} axisLine={false} allowDecimals={false} />
-                      <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
-                      <Bar dataKey="count" name="Signups" fill="#635BFF" radius={[4, 4, 0, 0]} />
+                      <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
+                      <Bar dataKey="count" name="Signups" fill="#3565F2" radius={[4, 4, 0, 0]} />
                     </BarChart>
                   </ResponsiveContainer>
                 </div>
@@ -124,10 +124,10 @@ export default function SuperAdminOverviewPage() {
               <div className="h-52">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={o.revenueByMonth} margin={{ top: 5, right: 5, left: -20, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#EEF0F4" vertical={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#22304B" vertical={false} />
                     <XAxis dataKey="month" tick={{ fontSize: 10, fill: '#94A3B8' }} tickFormatter={(v: string) => v.slice(5)} tickLine={false} axisLine={false} />
                     <YAxis tick={{ fontSize: 10, fill: '#94A3B8' }} tickLine={false} axisLine={false} tickFormatter={(v: number) => `₹${Math.round(v / 100000)}k`} />
-                    <Tooltip formatter={(v) => formatCurrency(Number(v))} contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
+                    <Tooltip formatter={(v) => formatCurrency(Number(v))} contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
                     <Bar dataKey="revenueInPaise" name="Revenue" fill="#14B8A6" radius={[4, 4, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -146,7 +146,7 @@ export default function SuperAdminOverviewPage() {
                         <Pie data={o.subscriptionDistribution} dataKey="count" nameKey="planName" innerRadius={32} outerRadius={62} paddingAngle={2}>
                           {o.subscriptionDistribution.map((entry, i) => <Cell key={entry.planCode} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
                         </Pie>
-                        <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
+                        <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
@@ -184,7 +184,7 @@ export default function SuperAdminOverviewPage() {
             <div className="card overflow-hidden">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                 <h3 className="font-bold text-ink">Newest organizations</h3>
-                <Link href="/super-admin/organizations" className="text-xs font-semibold text-brand-600 hover:underline">View all</Link>
+                <Link href="/super-admin/organizations" className="text-xs font-semibold text-brand-400 hover:underline">View all</Link>
               </div>
               {o.recentOrganizations.length === 0 ? (
                 <p className="px-5 py-8 text-sm text-slate-500">No organizations yet.</p>
@@ -210,7 +210,7 @@ export default function SuperAdminOverviewPage() {
             <div className="card overflow-hidden">
               <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4">
                 <h3 className="font-bold text-ink">Recent platform activity</h3>
-                <Link href="/super-admin/audit-logs" className="text-xs font-semibold text-brand-600 hover:underline">Audit logs</Link>
+                <Link href="/super-admin/audit-logs" className="text-xs font-semibold text-brand-400 hover:underline">Audit logs</Link>
               </div>
               {o.recentActivity.length === 0 ? (
                 <p className="px-5 py-8 text-sm text-slate-500">No activity recorded yet.</p>

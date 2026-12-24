@@ -30,7 +30,7 @@ export default function TermsPage() {
           </div>
           <div>
             <h2 className="text-lg font-bold text-ink">6. Contact</h2>
-            <p className="mt-2">Questions about these terms? <Link href="/contact" className="font-semibold text-brand-600 hover:underline">Get in touch</Link>.</p>
+            <p className="mt-2">Questions about these terms? <Link href="/contact" className="font-semibold text-brand-400 hover:underline">Get in touch</Link>.</p>
           </div>
         </div>
       </div>

@@ -85,12 +85,12 @@ export default function QueuesPage() {
               <div key={q.id} className="card p-5">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                   <div className="flex min-w-0 items-start gap-4">
-                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-600 sm:flex">
+                    <div className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-50 text-brand-400 sm:flex">
                       <ListOrdered className="h-5 w-5" />
                     </div>
                     <div className="min-w-0">
                       <div className="flex flex-wrap items-center gap-2">
-                        <Link href={`/dashboard/queue/${q.id}`} className="text-lg font-bold text-ink hover:text-brand-600">{q.serviceName}</Link>
+                        <Link href={`/dashboard/queue/${q.id}`} className="text-lg font-bold text-ink hover:text-brand-400">{q.serviceName}</Link>
                         <StatusPill status={q.status} />
                         <span className="badge-slate">Prefix {q.prefix}</span>
                       </div>

@@ -37,7 +37,7 @@ export default function ForgotPasswordPage() {
           <p className="mt-2 text-sm text-slate-500">If an account exists for <span className="font-semibold text-ink">{email}</span>, we&apos;ve sent a link to reset your password. The link expires in 30 minutes.</p>
           {devToken && (
             <div className="mt-5 rounded-xl border border-dashed border-brand-200 bg-brand-50/60 p-4 text-left">
-              <p className="text-xs font-semibold uppercase tracking-wider text-brand-700">Test mode</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-brand-300">Test mode</p>
               <p className="mt-1 text-xs text-slate-600">Email delivery is simulated. Use this link directly:</p>
               <Link href={`/reset-password?token=${encodeURIComponent(devToken)}`} className="btn-primary btn-sm mt-3 w-full">Open reset link</Link>
             </div>
@@ -56,7 +56,7 @@ export default function ForgotPasswordPage() {
             </div>
             <button disabled={busy} className="btn-primary w-full">{busy ? 'Sending...' : 'Send reset link'}</button>
           </form>
-          <p className="mt-6 text-center text-sm text-slate-500">Remembered it? <Link href="/login" className="font-semibold text-brand-600 hover:underline">Sign in</Link></p>
+          <p className="mt-6 text-center text-sm text-slate-500">Remembered it? <Link href="/login" className="font-semibold text-brand-400 hover:underline">Sign in</Link></p>
         </>
       )}
     </div>

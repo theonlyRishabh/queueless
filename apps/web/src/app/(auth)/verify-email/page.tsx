@@ -77,7 +77,7 @@ function VerifyInner() {
               <Link href={`/verify-email?token=${encodeURIComponent(devToken)}`} className="btn-primary btn-sm mt-2">Open verification link</Link>
             </div>
           )}
-          <p className="mt-6 text-center text-sm text-slate-500"><Link href="/login" className="font-semibold text-brand-600 hover:underline">Back to sign in</Link></p>
+          <p className="mt-6 text-center text-sm text-slate-500"><Link href="/login" className="font-semibold text-brand-400 hover:underline">Back to sign in</Link></p>
         </>
       )}
     </div>

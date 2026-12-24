@@ -75,7 +75,7 @@ export default function DashboardOverviewPage() {
       />
 
       {onboarding && !onboarding.completed && (
-        <div className="card mb-6 flex flex-col gap-4 border-brand-100 bg-gradient-to-r from-brand-50 to-white p-5 sm:flex-row sm:items-center sm:justify-between">
+        <div className="card mb-6 flex flex-col gap-4 border-brand-100 bg-gradient-to-r from-brand-50 to-night p-5 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="font-bold text-ink">Finish setting up your workspace</p>
             <p className="mt-1 text-sm text-slate-600">
@@ -106,7 +106,7 @@ export default function DashboardOverviewPage() {
           <h2 className="text-lg font-bold text-ink">Live queues</h2>
           <p className="text-sm text-slate-500">Open a queue console to call and manage tokens.</p>
         </div>
-        <Link href="/dashboard/queues" className="text-sm font-semibold text-brand-600 hover:underline">View all</Link>
+        <Link href="/dashboard/queues" className="text-sm font-semibold text-brand-400 hover:underline">View all</Link>
       </div>
 
       {queuesQuery.isError && <div className="mt-4"><ErrorBanner message={errorMessage(queuesQuery.error)} onRetry={() => queuesQuery.refetch()} /></div>}
@@ -115,7 +115,7 @@ export default function DashboardOverviewPage() {
         <div className="card mt-4"><SkeletonRows rows={4} /></div>
       ) : queues.length === 0 ? (
         <div className="card mt-4 flex flex-col items-center justify-center px-6 py-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-600"><ListOrdered className="h-5 w-5" /></div>
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-50 text-brand-400"><ListOrdered className="h-5 w-5" /></div>
           <p className="mt-4 font-semibold text-ink">No queues yet</p>
           <p className="mt-1 max-w-sm text-sm text-slate-500">Create a branch and add your first service. A live queue is created automatically for every active service.</p>
           <Link href="/dashboard/services" className="btn-primary mt-5"><Plus className="h-4 w-4" /> Add a service</Link>

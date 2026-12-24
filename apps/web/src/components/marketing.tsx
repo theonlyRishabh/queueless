@@ -1,9 +1,12 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
 import { ArrowRight, Globe, Mail, Menu, X } from 'lucide-react';
+import { cn } from '@/lib/format';
 import { Logo } from './ui';
+import { FooterGlowCursor, MobileFooterSurface, useMediaQuery } from './site-effects';
 
 function GithubMark({ className = 'h-4 w-4' }: { className?: string }) {
   return (
@@ -23,7 +26,7 @@ export function SocialLinks({ dark = false, className = '' }: { dark?: boolean; 
   const base = 'group inline-flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm font-medium transition duration-200';
   const tone = dark
     ? 'border-white/15 bg-white/5 text-white/80 hover:border-white/30 hover:bg-white/10 hover:text-white'
-    : 'border-slate-200 bg-white text-slate-600 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700';
+    : 'border-slate-200 bg-panel text-slate-600 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-300';
   return (
     <div className={`flex flex-wrap items-center gap-2 ${className}`}>
       <a href={CREATOR.github} target="_blank" rel="noopener noreferrer" className={`${base} ${tone}`} aria-label="Open Rishabh's GitHub profile" title="GitHub">
@@ -51,21 +54,56 @@ const links = [
 
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
+  useEffect(() => {
+    if (!isHome) return;
+    const onScroll = () => setScrolled(window.scrollY > 16);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [isHome]);
+
+  const blended = isHome && !scrolled;
+
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 shadow-[0_1px_0_rgba(15,23,42,0.03)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/70">
+    <header
+      className={cn(
+        'z-40 border-b transition-colors duration-300',
+        isHome ? 'fixed inset-x-0 top-0' : 'sticky top-0',
+        blended
+          ? 'border-transparent bg-transparent'
+          : 'border-white/10 bg-night/80 shadow-[0_12px_40px_-24px_rgba(0,0,0,0.9)] backdrop-blur-xl',
+      )}
+    >
       <div className="container-page flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="QueueLess home" className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
-          <Logo />
+        <Link href="/" aria-label="QueueLess home" className="rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-night">
+          <Logo dark />
         </Link>
         <nav className="hidden items-center gap-1 md:flex" aria-label="Main navigation">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="rounded-xl px-3.5 py-2 text-sm font-semibold text-slate-600 transition duration-200 hover:bg-slate-100 hover:text-ink">
+            <Link
+              key={l.href}
+              href={l.href}
+              className={cn(
+                'rounded-xl px-3.5 py-2 text-sm font-semibold transition duration-200',
+                blended ? 'text-white/70 hover:bg-white/10 hover:text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-ink',
+              )}
+            >
               {l.label}
             </Link>
           ))}
         </nav>
         <div className="hidden items-center gap-2 md:flex">
-          <Link href="/login" className="btn-ghost btn-sm">
+          <Link
+            href="/login"
+            className={cn(
+              'btn btn-sm',
+              blended ? 'text-white/80 hover:bg-white/10 hover:text-white' : 'text-slate-500 hover:bg-slate-100 hover:text-ink',
+            )}
+          >
             Sign in
           </Link>
           <Link href="/register" className="btn-primary btn-sm">
@@ -74,7 +112,10 @@ export function MarketingNav() {
         </div>
         <button
           type="button"
-          className="cursor-pointer rounded-xl p-2 text-slate-600 transition hover:bg-slate-100 md:hidden"
+          className={cn(
+            'cursor-pointer rounded-xl p-2 transition md:hidden',
+            blended ? 'text-white/80 hover:bg-white/10' : 'text-slate-500 hover:bg-slate-100 hover:text-ink',
+          )}
           onClick={() => setOpen((v) => !v)}
           aria-label="Toggle menu"
           aria-expanded={open}
@@ -83,10 +124,10 @@ export function MarketingNav() {
         </button>
       </div>
       {open && (
-        <div className="border-t border-slate-100 bg-white px-5 py-4 md:hidden">
+        <div className="border-t border-white/10 bg-panel/95 px-5 py-4 backdrop-blur-xl md:hidden">
           <div className="flex flex-col gap-1">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50">
+              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-slate-100 hover:text-ink">
                 {l.label}
               </Link>
             ))}
@@ -106,11 +147,15 @@ export function MarketingNav() {
 }
 
 export function MarketingFooter() {
+  const isMobile = useMediaQuery('(max-width: 767px)');
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t border-slate-200/80 bg-gradient-to-b from-white to-slate-50/80">
-      <div className="container-page grid gap-10 py-12 md:grid-cols-4">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-night to-slate-50/80">
+      <FooterGlowCursor />
+      <div className="container-page relative z-10 grid gap-10 py-12 md:grid-cols-4">
         <div>
-          <Logo />
+          <Logo dark />
           <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">Virtual queues, live wait times and happy customers. Built for clinics, salons, banks and every business with a front desk.</p>
         </div>
         <div>
@@ -138,10 +183,21 @@ export function MarketingFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-slate-200/80 py-5">
-        <div className="container-page flex flex-col items-center justify-between gap-4 text-xs text-slate-500 lg:flex-row">
-          <span>© {new Date().getFullYear()} QueueLess. Built by Rishabh. All rights reserved.</span>
-          <SocialLinks />
+      <div className="relative z-10 border-t border-slate-200/80 py-5">
+        <div className="container-page">
+          {isMobile ? (
+            <MobileFooterSurface>
+              <div className="flex w-full flex-col items-center gap-4 px-5 py-5 text-center text-xs text-slate-500">
+                <span>© {year} QueueLess. Built by Rishabh. All rights reserved.</span>
+                <SocialLinks dark />
+              </div>
+            </MobileFooterSurface>
+          ) : (
+            <div className="flex flex-col items-center justify-between gap-4 text-xs text-slate-500 lg:flex-row">
+              <span>© {year} QueueLess. Built by Rishabh. All rights reserved.</span>
+              <SocialLinks />
+            </div>
+          )}
         </div>
       </div>
     </footer>

@@ -52,8 +52,8 @@ export default function RegisterPage() {
       <p className="mt-1 text-sm text-slate-500">Free forever plan. No credit card required.</p>
 
       <div className="mt-5 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-        <button type="button" onClick={() => setAccountType('business')} className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${accountType === 'business' ? 'bg-white text-ink shadow-sm' : 'text-slate-500 hover:text-ink'}`}>I run a business</button>
-        <button type="button" onClick={() => setAccountType('customer')} className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${accountType === 'customer' ? 'bg-white text-ink shadow-sm' : 'text-slate-500 hover:text-ink'}`}>I&apos;m a customer</button>
+        <button type="button" onClick={() => setAccountType('business')} className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${accountType === 'business' ? 'bg-brand-500 text-white shadow-sm' : 'text-slate-500 hover:text-ink'}`}>I run a business</button>
+        <button type="button" onClick={() => setAccountType('customer')} className={`rounded-lg px-3 py-2 text-sm font-semibold transition ${accountType === 'customer' ? 'bg-brand-500 text-white shadow-sm' : 'text-slate-500 hover:text-ink'}`}>I&apos;m a customer</button>
       </div>
 
       {error && <div className="mt-4"><ErrorBanner message={error} /></div>}
@@ -102,7 +102,7 @@ export default function RegisterPage() {
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-500">
-        Already have an account? <Link href="/login" className="font-semibold text-brand-600 hover:underline">Sign in</Link>
+        Already have an account? <Link href="/login" className="font-semibold text-brand-400 hover:underline">Sign in</Link>
       </p>
     </div>
   );

@@ -139,7 +139,7 @@ export default function StaffPage() {
       {inviteLink && (
         <div className="mb-4 flex flex-col gap-2 rounded-xl border border-brand-200 bg-brand-50 p-4 text-sm sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-semibold text-brand-800">Test mode invite link</p>
+            <p className="font-semibold text-brand-300">Test mode invite link</p>
             <p className="break-all font-mono text-xs text-slate-600">{inviteLink}</p>
           </div>
           <div className="flex shrink-0 gap-2">
@@ -245,7 +245,7 @@ export default function StaffPage() {
               <div className="space-y-1.5 rounded-xl border border-slate-200 p-3">
                 {branches.map((b) => (
                   <label key={b.id} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.branchIds.includes(b.id)} onChange={() => toggle('branchIds', b.id)} />
+                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.branchIds.includes(b.id)} onChange={() => toggle('branchIds', b.id)} />
                     <span>{b.name} <span className="text-xs text-slate-400">· {b.city}</span></span>
                   </label>
                 ))}
@@ -257,7 +257,7 @@ export default function StaffPage() {
               <div className="max-h-36 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3">
                 {counters.filter((c) => form.branchIds.includes(c.branchId)).length === 0 ? <p className="text-xs text-slate-400">Select branches to see their counters.</p> : counters.filter((c) => form.branchIds.includes(c.branchId)).map((c) => (
                   <label key={c.id} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.counterIds.includes(c.id)} onChange={() => toggle('counterIds', c.id)} />
+                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.counterIds.includes(c.id)} onChange={() => toggle('counterIds', c.id)} />
                     <span>{c.name} <span className="text-xs text-slate-400">· {c.branchName}</span></span>
                   </label>
                 ))}

@@ -58,7 +58,7 @@ export default function SupportPage() {
       <div className="mb-4 flex flex-wrap items-center gap-3">
         <div className="inline-flex flex-wrap gap-1.5">
           {[['', 'All'], ['OPEN', 'Open'], ['IN_PROGRESS', 'In progress'], ['WAITING', 'Waiting'], ['RESOLVED', 'Resolved'], ['CLOSED', 'Closed']].map(([val, label]) => (
-            <button key={val} onClick={() => setStatusFilter(val)} className={`rounded-full px-3 py-1 text-xs font-semibold transition ${statusFilter === val ? 'bg-ink text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{label}</button>
+            <button key={val} onClick={() => setStatusFilter(val)} className={`rounded-full px-3 py-1 text-xs font-semibold transition ${statusFilter === val ? 'bg-brand-500 text-white' : 'bg-panel text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{label}</button>
           ))}
         </div>
         <span className="text-xs text-slate-500">{openCount} open {openCount === 1 ? 'ticket' : 'tickets'}</span>
@@ -154,7 +154,7 @@ function NewTicketModal({ open, onClose, onCreated }: { open: boolean; onClose: 
           <label className="label">Priority</label>
           <div className="grid grid-cols-4 gap-2">
             {PRIORITIES.map((p) => (
-              <button key={p} type="button" onClick={() => setPriority(p)} className={`rounded-lg border px-2 py-2 text-xs font-semibold transition ${priority === p ? 'border-brand-500 bg-brand-50 text-brand-700' : 'border-slate-200 text-slate-600 hover:border-slate-300'}`}>{p}</button>
+              <button key={p} type="button" onClick={() => setPriority(p)} className={`rounded-lg border px-2 py-2 text-xs font-semibold transition ${priority === p ? 'border-brand-500 bg-brand-50 text-brand-300' : 'border-slate-200 text-slate-600 hover:border-slate-300'}`}>{p}</button>
             ))}
           </div>
         </div>
@@ -246,7 +246,7 @@ function TicketModal({
             ) : (
               <ul className="space-y-3">
                 {ticket.messages.map((m) => (
-                  <li key={m.id} className={`rounded-xl border p-3 text-sm ${m.isStaff ? 'border-brand-100 bg-brand-50/60' : 'border-slate-200 bg-white'}`}>
+                  <li key={m.id} className={`rounded-xl border p-3 text-sm ${m.isStaff ? 'border-brand-100 bg-brand-50/60' : 'border-slate-200 bg-panel'}`}>
                     <div className="mb-1 flex items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-ink">{m.authorName} {m.isStaff && <span className="badge-brand ml-1">QueueLess team</span>}</span>
                       <span className="text-slate-400">{formatDateTime(m.createdAt)}</span>

@@ -143,7 +143,7 @@ export default function QueueConsolePage() {
     <DashboardShell>
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <Link href="/dashboard/queues" className="rounded-xl border border-slate-200 bg-white p-2 text-slate-500 hover:text-ink" aria-label="Back to queues"><ArrowLeft className="h-4 w-4" /></Link>
+          <Link href="/dashboard/queues" className="rounded-xl border border-slate-200 bg-panel p-2 text-slate-500 hover:text-ink" aria-label="Back to queues"><ArrowLeft className="h-4 w-4" /></Link>
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-xl font-bold tracking-tight text-ink sm:text-2xl">{queue.serviceName}</h1>
@@ -197,7 +197,7 @@ export default function QueueConsolePage() {
           { label: 'Avg wait', value: minutesLabel(stats.avgWaitMinutes), tone: 'text-ink' },
           { label: 'Avg service', value: minutesLabel(stats.avgServiceMinutes), tone: 'text-ink' },
         ].map((s) => (
-          <div key={s.label} className="rounded-xl border border-slate-200 bg-white px-3.5 py-3">
+          <div key={s.label} className="rounded-xl border border-slate-200 bg-panel px-3.5 py-3">
             <p className="text-[11px] font-medium uppercase tracking-wide text-slate-400">{s.label}</p>
             <p className={cn('mt-0.5 text-xl font-bold', s.tone)}>{s.value}</p>
           </div>

@@ -32,15 +32,15 @@ export default function PricingPage() {
 
   return (
     <>
-      <section className="bg-gradient-to-b from-brand-50/70 to-white py-16 text-center">
+      <section className="bg-gradient-to-b from-brand-50/70 to-night py-16 text-center">
         <div className="container-page">
           <span className="eyebrow">Pricing</span>
           <h1 className="mx-auto mt-4 max-w-2xl text-4xl font-extrabold tracking-[-0.035em] text-ink sm:text-5xl">Simple pricing that grows with your queue</h1>
           <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-slate-600">Start free, upgrade when your branch count or footfall grows. Every plan includes the full queue engine, customer portal and staff console.</p>
-          <div className="mt-8 inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
-            <button type="button" onClick={() => setCycle('MONTHLY')} className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition duration-200 ${cycle === 'MONTHLY' ? 'bg-ink text-white shadow-sm' : 'text-slate-600 hover:text-ink'}`}>Monthly</button>
-            <button type="button" onClick={() => setCycle('YEARLY')} className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition duration-200 ${cycle === 'YEARLY' ? 'bg-ink text-white shadow-sm' : 'text-slate-600 hover:text-ink'}`}>
-              Yearly <span className={`ml-1 text-xs ${cycle === 'YEARLY' ? 'text-emerald-300' : 'text-emerald-600'}`}>save up to 20%</span>
+          <div className="mt-8 inline-flex rounded-xl border border-slate-200 bg-panel p-1 shadow-sm">
+            <button type="button" onClick={() => setCycle('MONTHLY')} className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition duration-200 ${cycle === 'MONTHLY' ? 'bg-brand-500 text-white shadow-sm' : 'text-slate-600 hover:text-ink'}`}>Monthly</button>
+            <button type="button" onClick={() => setCycle('YEARLY')} className={`cursor-pointer rounded-lg px-4 py-2 text-sm font-semibold transition duration-200 ${cycle === 'YEARLY' ? 'bg-brand-500 text-white shadow-sm' : 'text-slate-600 hover:text-ink'}`}>
+              Yearly <span className={`ml-1 text-xs ${cycle === 'YEARLY' ? 'text-emerald-400' : 'text-emerald-600'}`}>save up to 20%</span>
             </button>
           </div>
         </div>
@@ -119,7 +119,7 @@ export default function PricingPage() {
               </details>
             ))}
           </div>
-          <p className="mt-8 text-center text-sm text-slate-500">Still have questions? <Link href="/contact" className="font-semibold text-brand-600 hover:underline">Talk to our team</Link></p>
+          <p className="mt-8 text-center text-sm text-slate-500">Still have questions? <Link href="/contact" className="font-semibold text-brand-400 hover:underline">Talk to our team</Link></p>
         </div>
       </section>
     </>

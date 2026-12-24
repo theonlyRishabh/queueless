@@ -24,7 +24,7 @@ interface ServiceForm {
   isActive: boolean;
 }
 
-const emptyForm: ServiceForm = { branchId: '', name: '', description: '', prefix: 'Q', color: '#635BFF', avgDurationMinutes: '10', priorityEnabled: true, maxDailyTokens: '', isActive: true };
+const emptyForm: ServiceForm = { branchId: '', name: '', description: '', prefix: 'Q', color: '#3565F2', avgDurationMinutes: '10', priorityEnabled: true, maxDailyTokens: '', isActive: true };
 
 export default function ServicesPage() {
   const { activeOrgId, can } = useAuth();
@@ -57,7 +57,7 @@ export default function ServicesPage() {
       name: s.name,
       description: s.description ?? '',
       prefix: s.prefix,
-      color: s.color ?? '#635BFF',
+      color: s.color ?? '#3565F2',
       avgDurationMinutes: String(s.avgDurationMinutes),
       priorityEnabled: s.priorityEnabled,
       maxDailyTokens: s.maxDailyTokens ? String(s.maxDailyTokens) : '',
@@ -139,7 +139,7 @@ export default function ServicesPage() {
             <div key={s.id} className="card flex flex-col p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex min-w-0 items-start gap-3">
-                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white" style={{ backgroundColor: s.color || '#635BFF' }}>{s.prefix}</span>
+                  <span className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white" style={{ backgroundColor: s.color || '#3565F2' }}>{s.prefix}</span>
                   <div className="min-w-0">
                     <h3 className="truncate font-bold text-ink">{s.name}</h3>
                     <p className="truncate text-xs text-slate-500">{s.branchName}</p>
@@ -231,16 +231,16 @@ export default function ServicesPage() {
           <div className="flex flex-wrap items-center gap-6">
             <label className="flex items-center gap-2 text-sm">
               <span className="font-medium text-ink">Colour</span>
-              <input type="color" className="h-9 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} />
+              <input type="color" className="h-9 w-14 cursor-pointer rounded-lg border border-slate-200 bg-panel p-1" value={form.color} onChange={(e) => setForm({ ...form, color: e.target.value })} />
               <span className="font-mono text-xs text-slate-500">{form.color}</span>
             </label>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.priorityEnabled} onChange={(e) => setForm({ ...form, priorityEnabled: e.target.checked })} />
+              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.priorityEnabled} onChange={(e) => setForm({ ...form, priorityEnabled: e.target.checked })} />
               <span className="font-medium text-ink">Allow priority tokens</span>
             </label>
             {editing && (
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
+                <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
                 <span className="font-medium text-ink">Service is active</span>
               </label>
             )}

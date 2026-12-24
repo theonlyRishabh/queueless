@@ -29,9 +29,9 @@ export default function SuperAdminPaymentsPage() {
       <PageHeader title="Payments" subtitle="All subscription payments processed through the platform." />
 
       <div className="mb-4 flex flex-wrap gap-1.5">
-        <button onClick={() => { setStatus(''); setPage(1); }} className={`rounded-full px-3 py-1 text-xs font-semibold ${status === '' ? 'bg-ink text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>All</button>
+        <button onClick={() => { setStatus(''); setPage(1); }} className={`rounded-full px-3 py-1 text-xs font-semibold ${status === '' ? 'bg-brand-500 text-white' : 'bg-panel text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>All</button>
         {STATUSES.map((s) => (
-          <button key={s} onClick={() => { setStatus(s); setPage(1); }} className={`rounded-full px-3 py-1 text-xs font-semibold ${status === s ? 'bg-ink text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{s}</button>
+          <button key={s} onClick={() => { setStatus(s); setPage(1); }} className={`rounded-full px-3 py-1 text-xs font-semibold ${status === s ? 'bg-brand-500 text-white' : 'bg-panel text-slate-600 ring-1 ring-slate-200 hover:bg-slate-50'}`}>{s}</button>
         ))}
       </div>
 

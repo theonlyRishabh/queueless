@@ -190,7 +190,7 @@ export default function CountersPage() {
               <div className="max-h-40 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3">
                 {branchServices.length === 0 ? <p className="text-xs text-slate-400">No services in this branch yet.</p> : branchServices.map((s) => (
                   <label key={s.id} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.serviceIds.includes(s.id)} onChange={() => toggle(form.serviceIds, s.id, 'serviceIds')} />
+                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.serviceIds.includes(s.id)} onChange={() => toggle(form.serviceIds, s.id, 'serviceIds')} />
                     <span>{s.name}</span>
                   </label>
                 ))}
@@ -201,7 +201,7 @@ export default function CountersPage() {
               <div className="max-h-40 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-3">
                 {branchStaff.length === 0 ? <p className="text-xs text-slate-400">No active staff assigned to this branch yet.</p> : branchStaff.map((s) => (
                   <label key={s.id} className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.staffIds.includes(s.id)} onChange={() => toggle(form.staffIds, s.id, 'staffIds')} />
+                    <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.staffIds.includes(s.id)} onChange={() => toggle(form.staffIds, s.id, 'staffIds')} />
                     <span>{s.name} <span className="text-xs text-slate-400">({s.role.replace('_', ' ').toLowerCase()})</span></span>
                   </label>
                 ))}
@@ -210,7 +210,7 @@ export default function CountersPage() {
           </div>
           {editing && (
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
+              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
               <span className="font-medium text-ink">Counter is active</span>
             </label>
           )}

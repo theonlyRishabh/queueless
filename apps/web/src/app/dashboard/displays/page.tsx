@@ -119,7 +119,7 @@ export default function DisplaysPage() {
               <div key={d.id} className="card flex flex-col p-5">
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex items-start gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ink text-white"><MonitorPlay className="h-5 w-5" /></span>
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500 text-white"><MonitorPlay className="h-5 w-5" /></span>
                     <div><h3 className="font-bold text-ink">{d.name}</h3><p className="text-xs text-slate-500">{d.branchName} · {d.queueName ?? 'No queue linked'}</p></div>
                   </div>
                   <span className={(d.isActive ? 'badge-green' : 'badge-slate')}>{d.isActive ? 'Active' : 'Disabled'}</span>
@@ -210,8 +210,8 @@ export default function DisplaysPage() {
             </div>
           </div>
           <div className="flex flex-wrap gap-6">
-            <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.audioEnabled} onChange={(e) => setForm({ ...form, audioEnabled: e.target.checked })} /><span className="font-medium text-ink">Voice announcements</span></label>
-            {editing && <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /><span className="font-medium text-ink">Display is active</span></label>}
+            <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.audioEnabled} onChange={(e) => setForm({ ...form, audioEnabled: e.target.checked })} /><span className="font-medium text-ink">Voice announcements</span></label>
+            {editing && <label className="flex items-center gap-2 text-sm"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} /><span className="font-medium text-ink">Display is active</span></label>}
           </div>
         </form>
       </Modal>

@@ -247,7 +247,7 @@ export default function BranchesPage() {
                     <span className="text-slate-400">to</span>
                     <input type="time" aria-label={`${DAYS[day]} closing time`} className="input w-[120px] px-2 py-1.5" value={h.closeTime} disabled={h.isClosed} onChange={(e) => updateHour(day, { closeTime: e.target.value })} />
                     <label className="ml-auto inline-flex items-center gap-1.5 text-xs text-slate-500">
-                      <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={h.isClosed} onChange={(e) => updateHour(day, { isClosed: e.target.checked })} /> Closed
+                      <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={h.isClosed} onChange={(e) => updateHour(day, { isClosed: e.target.checked })} /> Closed
                     </label>
                   </div>
                 );
@@ -256,7 +256,7 @@ export default function BranchesPage() {
           </div>
           {editing && (
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
+              <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.isActive} onChange={(e) => setForm({ ...form, isActive: e.target.checked })} />
               <span className="font-medium text-ink">Branch is active (accepting customers)</span>
             </label>
           )}

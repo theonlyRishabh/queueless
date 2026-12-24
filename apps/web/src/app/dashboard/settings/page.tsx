@@ -45,7 +45,7 @@ function SettingsContent() {
           <button
             key={t.key}
             onClick={() => setTab(t.key)}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${tab === t.key ? 'bg-ink text-white' : 'text-slate-600 hover:bg-slate-100'}`}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold transition ${tab === t.key ? 'bg-brand-500 text-white' : 'text-slate-600 hover:bg-slate-100'}`}
           >
             {t.icon} {t.label}
           </button>
@@ -103,7 +103,7 @@ function OrgProfileForm({ org, canEdit }: { org: OrgDto; canEdit: boolean }) {
     category: org.category ?? '',
     description: org.description ?? '',
     tagline: org.settings?.tagline ?? '',
-    brandColor: org.settings?.brandColor ?? '#635BFF',
+    brandColor: org.settings?.brandColor ?? '#3565F2',
     email: org.email ?? '',
     phone: org.phone ?? '',
     website: org.website ?? '',
@@ -240,7 +240,7 @@ function OrgProfileForm({ org, canEdit }: { org: OrgDto; canEdit: boolean }) {
             <div>
               <label className="label">Brand color</label>
               <div className="flex items-center gap-2">
-                <input type="color" className="h-10 w-12 cursor-pointer rounded-lg border border-slate-200 bg-white p-1" value={form.brandColor} onChange={(e) => set('brandColor', e.target.value.toUpperCase())} disabled={!canEdit} />
+                <input type="color" className="h-10 w-12 cursor-pointer rounded-lg border border-slate-200 bg-panel p-1" value={form.brandColor} onChange={(e) => set('brandColor', e.target.value.toUpperCase())} disabled={!canEdit} />
                 <input className="input font-mono" value={form.brandColor} onChange={(e) => set('brandColor', e.target.value.toUpperCase())} maxLength={7} />
               </div>
             </div>
@@ -253,14 +253,14 @@ function OrgProfileForm({ org, canEdit }: { org: OrgDto; canEdit: boolean }) {
           <h2 className="mb-1 font-bold text-ink">Customer join rules</h2>
           <p className="mb-4 text-xs text-slate-500">Applied to every public queue page.</p>
           <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3">
-            <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.allowGuestJoin} onChange={(e) => set('allowGuestJoin', e.target.checked)} disabled={!canEdit} />
+            <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.allowGuestJoin} onChange={(e) => set('allowGuestJoin', e.target.checked)} disabled={!canEdit} />
             <span>
               <span className="block text-sm font-semibold text-ink">Allow guest joins</span>
               <span className="text-xs text-slate-500">Customers can join with just a name, without creating an account.</span>
             </span>
           </label>
           <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-xl border border-slate-200 p-3">
-            <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.requirePhone} onChange={(e) => set('requirePhone', e.target.checked)} disabled={!canEdit} />
+            <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.requirePhone} onChange={(e) => set('requirePhone', e.target.checked)} disabled={!canEdit} />
             <span>
               <span className="block text-sm font-semibold text-ink">Require phone number</span>
               <span className="text-xs text-slate-500">Needed to deliver WhatsApp and SMS updates about a customer&apos;s turn.</span>
@@ -295,7 +295,7 @@ function OrgProfileForm({ org, canEdit }: { org: OrgDto; canEdit: boolean }) {
 function channelIcon(channel: string) {
   if (channel === 'WHATSAPP') return <MessageSquare className="h-4 w-4 text-emerald-600" />;
   if (channel === 'SMS') return <Smartphone className="h-4 w-4 text-sky-600" />;
-  return <Mail className="h-4 w-4 text-brand-600" />;
+  return <Mail className="h-4 w-4 text-brand-400" />;
 }
 
 function NotificationPrefsSection() {
@@ -419,7 +419,7 @@ function NotificationPrefsSection() {
                       <input
                         type="checkbox"
                         aria-label={`${ev} via ${c}`}
-                        className="h-4 w-4 rounded border-slate-300 text-brand-600 disabled:opacity-50"
+                        className="h-4 w-4 rounded border-slate-300 text-brand-400 disabled:opacity-50"
                         checked={(prefs[ev] ?? []).includes(c)}
                         onChange={() => toggle(ev, c)}
                         disabled={!canManage}
@@ -518,7 +518,7 @@ function TemplateModal({ template, onClose, onSaved, onError }: { template: Noti
           <div><label className="label">Subject</label><input className="input" value={subject} onChange={(e) => setSubject(e.target.value)} maxLength={160} /></div>
         )}
         <div><label className="label">Body</label><textarea className="textarea font-mono text-xs" rows={7} value={body} onChange={(e) => setBody(e.target.value)} maxLength={2000} /><p className="mt-1 text-xs text-slate-500">{body.length} / 2000 characters</p></div>
-        <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> Template is active</label>
+        <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={isActive} onChange={(e) => setIsActive(e.target.checked)} /> Template is active</label>
       </div>
     </Modal>
   );
@@ -651,7 +651,7 @@ function AccountSection() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <form onSubmit={saveProfile} className="card p-5">
-        <h2 className="mb-1 flex items-center gap-2 font-bold text-ink"><UserRound className="h-4 w-4 text-brand-500" /> Your profile</h2>
+        <h2 className="mb-1 flex items-center gap-2 font-bold text-ink"><UserRound className="h-4 w-4 text-brand-400" /> Your profile</h2>
         <p className="mb-4 text-xs text-slate-500">Shown to teammates in activity and audit logs.</p>
         {profileError && <ErrorBanner message={profileError} />}
         <div className="space-y-4">
@@ -663,7 +663,7 @@ function AccountSection() {
       </form>
 
       <form onSubmit={savePassword} className="card p-5">
-        <h2 className="mb-1 flex items-center gap-2 font-bold text-ink"><KeyRound className="h-4 w-4 text-brand-500" /> Change password</h2>
+        <h2 className="mb-1 flex items-center gap-2 font-bold text-ink"><KeyRound className="h-4 w-4 text-brand-400" /> Change password</h2>
         <p className="mb-4 text-xs text-slate-500">Changing your password signs out every other device.</p>
         {passwordError && <ErrorBanner message={passwordError} />}
         <div className="space-y-4">

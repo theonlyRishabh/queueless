@@ -105,7 +105,7 @@ export default function QueueJoinPage() {
     );
   }
 
-  const brand = info.organization.brandColor || '#635BFF';
+  const brand = info.organization.brandColor || '#3565F2';
   const open = service.queueStatus === 'OPEN';
   const address = [info.branch.addressLine, info.branch.city, info.branch.state].filter(Boolean).join(', ');
 
@@ -119,7 +119,7 @@ export default function QueueJoinPage() {
             <h1 className="text-xl font-bold text-ink">You&apos;re in the queue!</h1>
             <p className="mt-1 text-sm text-slate-600">Your token for {service.name}</p>
             <p className="my-5 text-5xl font-extrabold tracking-tight" style={{ color: brand }}>{joined.tokenNumber}</p>
-            <p className="text-sm text-slate-600">Your ticket link was opened in this window. Keep this page open or check <Link href="/my-tickets" className="font-semibold text-brand-600 hover:underline">My tickets</Link> on the same device.</p>
+            <p className="text-sm text-slate-600">Your ticket link was opened in this window. Keep this page open or check <Link href="/my-tickets" className="font-semibold text-brand-400 hover:underline">My tickets</Link> on the same device.</p>
             <Link href={`/ticket/${joined.publicId}`} className="btn-primary mt-5 w-full" style={{ background: brand }}>Track my token</Link>
           </div>
         </main>
@@ -132,7 +132,7 @@ export default function QueueJoinPage() {
     <div className="flex min-h-screen flex-col bg-surface">
       <CustomerHeader />
       <main className="flex-1">
-        <div className="border-b border-slate-200/70 bg-white">
+        <div className="border-b border-slate-200/70 bg-panel">
           <div className="container-page flex flex-wrap items-center justify-between gap-3 py-4">
             <div className="flex min-w-0 items-center gap-3">
               <Link href={`/join/${info.branch.publicId}`} className="btn-ghost btn-sm shrink-0"><ArrowLeft className="h-4 w-4" /> Back</Link>
@@ -155,11 +155,11 @@ export default function QueueJoinPage() {
                   <p className="mt-2 flex items-center gap-1.5 text-xs text-slate-500"><MapPin className="h-3.5 w-3.5" /> {address} · {info.branch.name}</p>
                 </div>
                 <div className="flex gap-2">
-                  <div className="rounded-xl bg-white px-3.5 py-2.5 text-center shadow-sm ring-1 ring-slate-100">
+                  <div className="rounded-xl bg-panel px-3.5 py-2.5 text-center shadow-sm ring-1 ring-slate-100">
                     <p className="text-lg font-extrabold leading-tight text-ink">{service.waitingCount}</p>
                     <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Waiting</p>
                   </div>
-                  <div className="rounded-xl bg-white px-3.5 py-2.5 text-center shadow-sm ring-1 ring-slate-100">
+                  <div className="rounded-xl bg-panel px-3.5 py-2.5 text-center shadow-sm ring-1 ring-slate-100">
                     <p className="text-lg font-extrabold leading-tight text-ink">{service.waitingCount === 0 ? '0' : `${service.eta.minMinutes}-${service.eta.maxMinutes}`}</p>
                     <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Min wait</p>
                   </div>
@@ -189,14 +189,14 @@ export default function QueueJoinPage() {
 
                 {phone.trim() && (
                   <label className="flex cursor-pointer items-start gap-2.5 rounded-xl border border-slate-200 p-3 text-sm">
-                    <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} />
+                    <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-400" checked={whatsapp} onChange={(e) => setWhatsapp(e.target.checked)} />
                     <span><span className="font-medium text-ink">Send updates on WhatsApp</span><span className="block text-xs text-slate-500">Get a message when you&apos;re a few spots away and when it&apos;s your turn.</span></span>
                   </label>
                 )}
 
                 <label className="flex cursor-pointer items-start gap-2.5 text-sm text-slate-600">
-                  <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
-                  <span>I agree to QueueLess processing my details to manage my place in this queue, as described in the <Link href="/privacy" className="font-semibold text-brand-600 hover:underline" target="_blank">privacy policy</Link>.</span>
+                  <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-400" checked={consent} onChange={(e) => setConsent(e.target.checked)} required />
+                  <span>I agree to QueueLess processing my details to manage my place in this queue, as described in the <Link href="/privacy" className="font-semibold text-brand-400 hover:underline" target="_blank">privacy policy</Link>.</span>
                 </label>
               </div>
 
@@ -234,7 +234,7 @@ export default function QueueJoinPage() {
             </div>
             <div className="card flex items-start gap-3 p-5 text-sm">
               <Users className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-              <p className="text-slate-600">Already have a token? <Link href="/my-tickets" className="font-semibold text-brand-600 hover:underline">See my tickets</Link> on this device.</p>
+              <p className="text-slate-600">Already have a token? <Link href="/my-tickets" className="font-semibold text-brand-400 hover:underline">See my tickets</Link> on this device.</p>
             </div>
             <div className="card flex items-start gap-3 p-5 text-sm">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />

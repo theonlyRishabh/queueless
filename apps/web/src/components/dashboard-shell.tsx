@@ -141,7 +141,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const sidebar = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center justify-between px-5">
-        <Link href="/dashboard" aria-label="Dashboard home"><Logo /></Link>
+        <Link href="/dashboard" aria-label="Dashboard home"><Logo dark /></Link>
         <button className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 lg:hidden" onClick={() => setSidebarOpen(false)} aria-label="Close menu"><X className="h-5 w-5" /></button>
       </div>
       <div className="scrollbar-thin flex-1 overflow-y-auto px-3 pb-4">
@@ -159,10 +159,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                       href={item.href}
                       className={cn(
                         'flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition',
-                        active ? 'bg-brand-50 text-brand-700' : 'text-slate-600 hover:bg-slate-100 hover:text-ink',
+                        active ? 'bg-brand-50 text-brand-300' : 'text-slate-600 hover:bg-slate-100 hover:text-ink',
                       )}
                     >
-                      <item.icon className={cn('h-[18px] w-[18px]', active ? 'text-brand-600' : 'text-slate-400')} />
+                      <item.icon className={cn('h-[18px] w-[18px]', active ? 'text-brand-400' : 'text-slate-400')} />
                       {item.label}
                     </Link>
                   );
@@ -189,24 +189,24 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="min-h-screen bg-surface">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-white lg:block">{sidebar}</aside>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-slate-200 bg-panel lg:block">{sidebar}</aside>
 
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 lg:hidden">
-          <div className="absolute inset-0 bg-ink/40 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 bg-white shadow-lift">{sidebar}</aside>
+          <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" onClick={() => setSidebarOpen(false)} />
+          <aside className="absolute inset-y-0 left-0 w-72 bg-panel shadow-lift">{sidebar}</aside>
         </div>
       )}
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/85 px-4 backdrop-blur-xl sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-night/85 px-4 backdrop-blur-xl sm:px-6">
           <div className="flex min-w-0 items-center gap-2">
             <button className="rounded-lg p-2 text-slate-600 hover:bg-slate-100 lg:hidden" onClick={() => setSidebarOpen(true)} aria-label="Open menu"><Menu className="h-5 w-5" /></button>
             {memberships.length > 1 ? (
               <div className="relative">
                 <select
                   aria-label="Switch organization"
-                  className="h-10 max-w-[220px] appearance-none rounded-xl border border-slate-200 bg-white pl-3 pr-8 text-sm font-semibold text-ink outline-none focus:border-brand-500"
+                  className="h-10 max-w-[220px] appearance-none rounded-xl border border-slate-200 bg-panel pl-3 pr-8 text-sm font-semibold text-ink outline-none focus:border-brand-500"
                   value={activeOrgId ?? ''}
                   onChange={(e) => {
                     setActiveOrgId(e.target.value);
@@ -240,10 +240,10 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                 )}
               </button>
               {bellOpen && (
-                <div className="absolute right-0 top-12 z-40 w-[320px] max-w-[90vw] rounded-2xl border border-slate-200 bg-white shadow-lift">
+                <div className="absolute right-0 top-12 z-40 w-[320px] max-w-[90vw] rounded-2xl border border-slate-200 bg-panel shadow-lift">
                   <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
                     <p className="text-sm font-bold text-ink">Notifications</p>
-                    <button onClick={markAllRead} disabled={unread === 0} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-600 hover:underline disabled:opacity-40">
+                    <button onClick={markAllRead} disabled={unread === 0} className="inline-flex items-center gap-1 text-xs font-semibold text-brand-400 hover:underline disabled:opacity-40">
                       <CheckCheck className="h-3.5 w-3.5" /> Mark all read
                     </button>
                   </div>
@@ -262,19 +262,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
                           <p className="mt-0.5 text-xs leading-relaxed text-slate-600">{n.body}</p>
                           <div className="mt-1 flex items-center justify-between">
                             <span className="text-[11px] text-slate-400">{relativeTime(n.createdAt)}</span>
-                            {n.link && <Link href={n.link} className="text-[11px] font-semibold text-brand-600 hover:underline" onClick={() => { if (!n.readAt) void markRead(n.id); }}>Open</Link>}
+                            {n.link && <Link href={n.link} className="text-[11px] font-semibold text-brand-400 hover:underline" onClick={() => { if (!n.readAt) void markRead(n.id); }}>Open</Link>}
                           </div>
                         </div>
                       ))
                     )}
                   </div>
-                  <Link href="/dashboard/notifications" className="block border-t border-slate-100 py-2.5 text-center text-xs font-semibold text-brand-600 hover:bg-slate-50">View all notifications</Link>
+                  <Link href="/dashboard/notifications" className="block border-t border-slate-100 py-2.5 text-center text-xs font-semibold text-brand-400 hover:bg-slate-50">View all notifications</Link>
                 </div>
               )}
             </div>
 
             <div className="hidden items-center gap-2.5 sm:flex">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-ink text-xs font-bold text-white">{initials(user?.name)}</span>
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">{initials(user?.name)}</span>
               <div className="leading-tight">
                 <p className="max-w-[140px] truncate text-sm font-semibold text-ink">{user?.name}</p>
                 <p className="max-w-[140px] truncate text-[11px] text-slate-500">{user?.email}</p>

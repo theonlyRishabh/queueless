@@ -207,8 +207,8 @@ function PlanModal({ plan, onClose, onSaved, onError }: { plan: PlanDto | null; 
         <div><label className="label">Max monthly tokens</label><input className="input" type="number" min={0} value={form.maxMonthlyTokens} onChange={(e) => set('maxMonthlyTokens', e.target.value)} /><p className="mt-1 text-xs text-slate-500">Use 0 for unlimited.</p></div>
         <div className="sm:col-span-2"><label className="label">Features (one per line)</label><textarea className="textarea" rows={4} value={form.features} onChange={(e) => set('features', e.target.value)} placeholder={'WhatsApp notifications\nCustom branding\nPriority support'} /></div>
         <div className="flex items-center gap-5 sm:col-span-2">
-          <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.isActive} onChange={(e) => set('isActive', e.target.checked)} /> Active</label>
-          <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={form.isPublic} onChange={(e) => set('isPublic', e.target.checked)} /> Visible on pricing page</label>
+          <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.isActive} onChange={(e) => set('isActive', e.target.checked)} /> Active</label>
+          <label className="inline-flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={form.isPublic} onChange={(e) => set('isPublic', e.target.checked)} /> Visible on pricing page</label>
           <label className="ml-auto inline-flex items-center gap-2 text-xs text-slate-500">Sort order <input className="input w-20" type="number" min={0} value={form.sortOrder} onChange={(e) => set('sortOrder', e.target.value)} /></label>
         </div>
       </div>

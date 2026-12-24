@@ -30,7 +30,7 @@ export default function PrivacyPage() {
           </div>
           <div>
             <h2 className="text-lg font-bold text-ink">6. Contact</h2>
-            <p className="mt-2">Questions about this policy? <Link href="/contact" className="font-semibold text-brand-600 hover:underline">Contact us</Link> or email privacy@queueless.app.</p>
+            <p className="mt-2">Questions about this policy? <Link href="/contact" className="font-semibold text-brand-400 hover:underline">Contact us</Link> or email privacy@queueless.app.</p>
           </div>
         </div>
       </div>

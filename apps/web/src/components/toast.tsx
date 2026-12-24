@@ -61,7 +61,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
                 : item.tone === 'error'
                   ? 'border-rose-200 bg-rose-50 text-rose-900'
-                  : 'border-slate-200 bg-white text-ink'
+                  : 'border-slate-200 bg-panel text-ink'
             }`}
           >
             {item.tone === 'success' ? (
@@ -69,7 +69,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             ) : item.tone === 'error' ? (
               <XCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-600" />
             ) : (
-              <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" />
+              <Info className="mt-0.5 h-4 w-4 shrink-0 text-brand-400" />
             )}
             <p className="flex-1 leading-snug">{item.message}</p>
             <button onClick={() => dismiss(item.id)} className="rounded-md p-0.5 opacity-60 hover:opacity-100" aria-label="Dismiss">

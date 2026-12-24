@@ -86,7 +86,7 @@ export default function BillingPage() {
         name: 'QueueLess',
         description: `${checkout.planName} plan · ${cycle === 'YEARLY' ? 'Yearly' : 'Monthly'}`,
         prefill: checkout.prefill ?? {},
-        theme: { color: '#635BFF' },
+        theme: { color: '#3565F2' },
         handler: async (response: { razorpay_order_id: string; razorpay_payment_id: string; razorpay_signature: string }) => {
           try {
             await api('/billing/verify', { method: 'POST', body: response });
@@ -153,11 +153,11 @@ export default function BillingPage() {
       <PageHeader title="Billing & plan" subtitle="Manage your subscription, usage and payment history." />
 
       <div className="card mb-6 overflow-hidden">
-        <div className="flex flex-col gap-4 bg-gradient-to-r from-ink to-slate-800 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 bg-gradient-to-r from-night to-slate-800 p-6 text-white sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Current plan</p>
             <div className="mt-1 flex items-center gap-2.5">
-              <Crown className="h-6 w-6 text-amber-300" />
+              <Crown className="h-6 w-6 text-amber-400" />
               <h2 className="text-2xl font-extrabold">{currentPlan.name}</h2>
               <StatusPill status={sub.status} />
               {sub.cancelAtPeriodEnd && <span className="badge-rose">Cancels at period end</span>}
@@ -200,9 +200,9 @@ export default function BillingPage() {
           <h2 className="text-lg font-bold text-ink">Plans</h2>
           <p className="text-sm text-slate-500">Upgrade or switch plans at any time.</p>
         </div>
-        <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1">
-          <button onClick={() => setCycle('MONTHLY')} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${cycle === 'MONTHLY' ? 'bg-ink text-white' : 'text-slate-600'}`}>Monthly</button>
-          <button onClick={() => setCycle('YEARLY')} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${cycle === 'YEARLY' ? 'bg-ink text-white' : 'text-slate-600'}`}>Yearly</button>
+        <div className="inline-flex rounded-xl border border-slate-200 bg-panel p-1">
+          <button onClick={() => setCycle('MONTHLY')} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${cycle === 'MONTHLY' ? 'bg-brand-500 text-white' : 'text-slate-600'}`}>Monthly</button>
+          <button onClick={() => setCycle('YEARLY')} className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold ${cycle === 'YEARLY' ? 'bg-brand-500 text-white' : 'text-slate-600'}`}>Yearly</button>
         </div>
       </div>
 
@@ -242,7 +242,7 @@ export default function BillingPage() {
 
       <div className="card mt-8 overflow-hidden">
         <div className="flex items-center gap-2 border-b border-slate-100 px-5 py-4">
-          <Receipt className="h-4 w-4 text-brand-500" />
+          <Receipt className="h-4 w-4 text-brand-400" />
           <h2 className="font-bold text-ink">Payment history</h2>
         </div>
         {paymentsQuery.isLoading ? (

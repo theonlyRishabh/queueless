@@ -81,7 +81,7 @@ function TicketContent() {
     }
   }, [ticket, key]);
 
-  const brand = ticket?.brandColor || '#635BFF';
+  const brand = ticket?.brandColor || '#3565F2';
   const isTerminal = ticket ? TERMINAL.includes(ticket.status) : false;
 
   const steps = useMemo(() => {
@@ -188,7 +188,7 @@ function TicketContent() {
             <div className="flex min-w-0 items-center gap-3">
               {ticket.organizationLogoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={ticket.organizationLogoUrl} alt={ticket.organizationName} className="h-10 w-10 rounded-xl bg-white object-cover p-0.5" />
+                <img src={ticket.organizationLogoUrl} alt={ticket.organizationName} className="h-10 w-10 rounded-xl bg-panel object-cover p-0.5" />
               ) : (
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/15 font-bold">{ticket.organizationName.slice(0, 1).toUpperCase()}</span>
               )}
@@ -314,7 +314,7 @@ function TicketContent() {
           <div className="card p-5 text-sm">
             <h2 className="mb-2 font-bold text-ink">{ticket.branchName}</h2>
             <p className="flex items-start gap-2 text-slate-600"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" /> {address}</p>
-            {ticket.branchPhone && <a href={`tel:${ticket.branchPhone}`} className="mt-2 inline-flex items-center gap-2 font-medium text-brand-600 hover:underline"><Phone className="h-4 w-4" /> {ticket.branchPhone}</a>}
+            {ticket.branchPhone && <a href={`tel:${ticket.branchPhone}`} className="mt-2 inline-flex items-center gap-2 font-medium text-brand-400 hover:underline"><Phone className="h-4 w-4" /> {ticket.branchPhone}</a>}
           </div>
 
           <div className="card p-5">

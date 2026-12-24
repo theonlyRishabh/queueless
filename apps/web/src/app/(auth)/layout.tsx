@@ -6,7 +6,7 @@ import { SocialLinks } from '@/components/marketing';
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
-      <aside className="relative hidden overflow-hidden bg-ink p-10 text-white lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-night p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <div className="pointer-events-none absolute -left-24 -top-24 h-80 w-80 rounded-full bg-brand-500/40 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-24 -right-24 h-96 w-96 rounded-full bg-teal-500/20 blur-3xl" />
         <div className="relative">
@@ -32,7 +32,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <div className="flex flex-col bg-surface">
         <div className="flex items-center justify-between px-5 py-5 sm:px-8">
           <Link href="/" className="lg:invisible">
-            <Logo />
+            <Logo dark />
           </Link>
           <Link href="/" className="text-sm font-medium text-slate-500 hover:text-ink">← Back to home</Link>
         </div>

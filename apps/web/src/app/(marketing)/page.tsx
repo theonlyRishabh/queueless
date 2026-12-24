@@ -89,7 +89,7 @@ const personas = [
     points: ['Call next token per counter', 'Start, complete, skip or recall in one tap', 'Walk-ins and appointments in one list', 'Pause or close queues with clear reasons'],
     href: '/login',
     cta: 'Open the staff console',
-    accent: 'from-teal-500 to-emerald-600',
+    accent: 'from-[#0D9488] to-[#0F766E]',
   },
   {
     id: 'owners',
@@ -103,7 +103,7 @@ const personas = [
 ];
 
 const relayAgents: RelayAgent[] = [
-  { id: 'customers', name: 'Customers', task: 'Wait anywhere', color: '#635BFF', icon: <Smartphone className="h-4 w-4" /> },
+  { id: 'customers', name: 'Customers', task: 'Wait anywhere', color: '#3565F2', icon: <Smartphone className="h-4 w-4" /> },
   { id: 'staff', name: 'Staff', task: 'Run the front desk', color: '#14B8A6', icon: <MonitorPlay className="h-4 w-4" /> },
   { id: 'owners', name: 'Owners', task: 'See every branch', color: '#F59E0B', icon: <BarChart3 className="h-4 w-4" /> },
 ];
@@ -174,7 +174,7 @@ function makeSlide({ token, title, subtitle, from, to }: { token: string; title:
 }
 
 const showcaseItems: FlexCarouselItem[] = [
-  { title: 'Clinics & diagnostics', subtitle: 'Calmer waiting rooms, happier patients', src: makeSlide({ token: 'A024', title: 'Clinics &\ndiagnostics', subtitle: 'Calmer waiting rooms', from: '#635BFF', to: '#4338CA' }) },
+  { title: 'Clinics & diagnostics', subtitle: 'Calmer waiting rooms, happier patients', src: makeSlide({ token: 'A024', title: 'Clinics &\ndiagnostics', subtitle: 'Calmer waiting rooms', from: '#3565F2', to: '#4338CA' }) },
   { title: 'Salons & spas', subtitle: 'Guests relax while chairs stay full', src: makeSlide({ token: 'S018', title: 'Salons &\nspas', subtitle: 'Chairs stay full', from: '#0D9488', to: '#14B8A6' }) },
   { title: 'Banks & NBFCs', subtitle: 'Orderly branches, even at peak hours', src: makeSlide({ token: 'B107', title: 'Banks &\nNBFCs', subtitle: 'Calm even at peak hours', from: '#0F172A', to: '#3B4A63' }) },
   { title: 'Restaurants & cafés', subtitle: 'Walk in when your table is ready', src: makeSlide({ token: 'T032', title: 'Restaurants\n& cafés', subtitle: 'Walk in when ready', from: '#EA580C', to: '#F59E0B' }) },
@@ -182,7 +182,7 @@ const showcaseItems: FlexCarouselItem[] = [
   { title: 'Repair & service centres', subtitle: 'Drop-offs without the crowd', src: makeSlide({ token: 'V009', title: 'Repair &\nservice centres', subtitle: 'Drop-offs without crowds', from: '#6D28D9', to: '#C084FC' }) },
   { title: 'Educational institutes', subtitle: 'Admissions and fees, without queues', src: makeSlide({ token: 'E014', title: 'Educational\ninstitutes', subtitle: 'Admissions without queues', from: '#BE185D', to: '#F472B6' }) },
   { title: 'Retail stores', subtitle: 'Try-ons and checkouts, on time', src: makeSlide({ token: 'R021', title: 'Retail\nstores', subtitle: 'Checkouts on time', from: '#7C2D12', to: '#FB923C' }) },
-  { title: 'Any front desk', subtitle: 'If people wait, QueueLess fits', src: makeSlide({ token: 'Q001', title: 'Any front\ndesk', subtitle: 'If people wait, it fits', from: '#111827', to: '#635BFF' }) },
+  { title: 'Any front desk', subtitle: 'If people wait, QueueLess fits', src: makeSlide({ token: 'Q001', title: 'Any front\ndesk', subtitle: 'If people wait, it fits', from: '#111827', to: '#3565F2' }) },
 ];
 
 export default function LandingPage() {
@@ -190,27 +190,25 @@ export default function LandingPage() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#060405] text-white">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,rgba(255,59,48,0.2),transparent_62%)]" />
+      <section className="relative overflow-hidden bg-night text-white">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_-10%,rgba(79,124,255,0.28),transparent_62%)]" />
         <div className="pointer-events-none absolute inset-0">
-          <ParticleRays className="h-full w-full" />
+          <ParticleRays className="h-full w-full" color="#4F7CFF" particleColor="#7DD3FC" />
         </div>
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-[#060405]" />
-        <div className="container-page relative grid items-center gap-14 pb-16 pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:pb-20 lg:pt-20">
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(100deg,rgba(7,11,20,0.48)_0%,rgba(7,11,20,0.26)_42%,rgba(7,11,20,0.04)_72%,transparent_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-night" />
+        <div className="container-page relative grid items-center gap-14 pb-16 pt-28 lg:grid-cols-[1.05fr_0.95fr] lg:pb-24 lg:pt-32">
           <div>
-            <motion.span initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.45 }} className="eyebrow border-white/15 bg-white/[0.06] text-white/85 backdrop-blur-sm">
-              <Sparkles className="h-3.5 w-3.5 text-rose-300" /> Virtual queue management
-            </motion.span>
             <motion.h1
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05 }}
-              className="mt-5 text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem]"
+              className="text-4xl font-extrabold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl lg:text-[3.5rem]"
             >
               Your customers hate lines.
-              <span className="block bg-gradient-to-r from-rose-300 via-orange-200 to-amber-200 bg-clip-text pb-1 text-transparent">Give them their time back.</span>
+              <span className="block bg-gradient-to-r from-brand-300 via-sky-400 to-teal-400 bg-clip-text pb-1 text-transparent drop-shadow-[0_2px_18px_rgba(7,11,20,0.85)]">Give them their time back.</span>
             </motion.h1>
-            <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.12 }} className="mt-6 max-w-xl text-lg leading-relaxed text-slate-300">
+            <motion.p initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.12 }} className="mt-6 max-w-xl text-lg leading-relaxed text-white/70">
               QueueLess turns your waiting room into a live virtual queue. Customers join by QR, wait wherever they like and walk in exactly when their token is called. Your staff get a fast, joyful console.
             </motion.p>
             <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.18 }} className="mt-8 flex flex-wrap items-center gap-3">
@@ -221,7 +219,7 @@ export default function LandingPage() {
                 See how it works
               </Link>
             </motion.div>
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-300">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-white/65">
               <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Free forever plan</span>
               <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> No credit card</span>
               <span className="inline-flex items-center gap-1.5"><CheckCircle2 className="h-4 w-4 text-emerald-400" /> Live in 10 minutes</span>
@@ -229,7 +227,7 @@ export default function LandingPage() {
           </div>
 
           <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.15 }} className="relative mx-auto w-full max-w-md">
-            <div className="relative rounded-[2rem] border border-white/15 bg-white p-5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1 ring-black/20">
+            <div className="relative rounded-[2rem] border border-white/10 bg-panel/95 p-5 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] ring-1 ring-white/5 backdrop-blur-xl">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100 text-sm font-bold text-emerald-700">CC</div>
@@ -241,7 +239,7 @@ export default function LandingPage() {
                 <span className="badge-green"><span className="relative flex h-1.5 w-1.5"><span className="pulse-dot relative inline-flex h-1.5 w-1.5 rounded-full text-emerald-500" /></span>Open</span>
               </div>
 
-              <div className="mt-5 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-5 text-white">
+              <div className="mt-5 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-800 p-5 text-white">
                 <p className="text-xs font-medium uppercase tracking-wider text-white/70">Your token</p>
                 <div className="mt-1 flex items-end justify-between">
                   <p className="text-5xl font-extrabold tracking-tight">A024</p>
@@ -255,14 +253,14 @@ export default function LandingPage() {
               </div>
 
               <div className="mt-4 space-y-2.5">
-                <div className="flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/70 px-3.5 py-3">
+                <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.05] px-3.5 py-3">
                   <div className="flex items-center gap-3">
-                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-xs font-bold text-slate-500 shadow-sm">A023</span>
+                    <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white/10 text-xs font-bold text-slate-500 shadow-sm">A023</span>
                     <div><p className="text-sm font-semibold text-ink">Now serving</p><p className="text-xs text-slate-500">Counter 2 · Room 2</p></div>
                   </div>
                   <span className="badge-sky">Serving</span>
                 </div>
-                <div className="flex items-center justify-between rounded-xl border border-slate-100 px-3.5 py-3">
+                <div className="flex items-center justify-between rounded-xl border border-white/[0.06] px-3.5 py-3">
                   <div className="flex items-center gap-3">
                     <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-xs font-bold text-slate-500">A022</span>
                     <div><p className="text-sm font-semibold text-ink">Next in line</p><p className="text-xs text-slate-500">Wait ~2 min</p></div>
@@ -273,11 +271,7 @@ export default function LandingPage() {
               <p className="mt-4 text-center text-[11px] text-slate-400">Live view from the customer portal</p>
             </div>
 
-            <div className="absolute -left-6 top-24 hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-card sm:block">
-              <p className="font-semibold text-ink">A023 is ready</p>
-              <p className="text-slate-500">WhatsApp sent · 0s ago</p>
-            </div>
-            <div className="absolute -right-4 bottom-24 hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs shadow-card sm:block">
+            <div className="absolute -right-4 bottom-24 hidden rounded-xl border border-white/10 bg-panel/95 px-3.5 py-2.5 text-xs shadow-card backdrop-blur sm:block">
               <p className="font-semibold text-ink">Avg wait today</p>
               <p className="text-emerald-600">11 min · down 42%</p>
             </div>
@@ -296,14 +290,14 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section aria-label="QueueLess highlights" className="relative overflow-hidden border-y border-slate-100 bg-white">
+      <section aria-label="QueueLess highlights" className="relative overflow-hidden border-y border-white/[0.06] bg-[#080E1C]">
         <div className="relative w-full overflow-hidden" style={{ aspectRatio: '1200 / 200' }}>
           <TextLoop
             text="Join from your phone, watch your place live, walk in when you're called, skip the waiting line"
             shape="wave"
             curviness={22}
             ribbon
-            ribbonColor="#635BFF"
+            ribbonColor="#3565F2"
             ribbonWidth={76}
             fontSize={38}
             fontWeight={800}
@@ -345,7 +339,7 @@ export default function LandingPage() {
                 lineHeight: 1.12,
                 letterSpacing: '-0.025em',
                 textTransform: 'none',
-                color: '#0B1220',
+                color: '#F8FAFC',
                 maxWidth: '40rem',
                 marginTop: '1rem',
               }}
@@ -355,7 +349,7 @@ export default function LandingPage() {
           <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map((f) => (
               <div key={f.title} className="card group p-6 transition duration-200 hover:-translate-y-1 hover:border-brand-200 hover:shadow-lift">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-600 transition duration-200 group-hover:bg-brand-500 group-hover:text-white group-hover:shadow-glow">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-50 text-brand-400 transition duration-200 group-hover:bg-brand-500 group-hover:text-white group-hover:shadow-glow">
                   <f.icon className="h-5 w-5" />
                 </div>
                 <h3 className="mt-4 text-[15px] font-bold text-ink">{f.title}</h3>
@@ -376,8 +370,8 @@ export default function LandingPage() {
           <div className="mt-12 grid gap-5 md:grid-cols-3">
             {steps.map((s) => (
               <div key={s.n} className="card relative p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lift">
-                <span className="absolute right-5 top-5 text-4xl font-extrabold tracking-tight text-slate-100">{s.n}</span>
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ink text-white"><s.icon className="h-5 w-5" /></div>
+                <span className="absolute right-5 top-5 text-4xl font-extrabold tracking-tight text-white/10">{s.n}</span>
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500 text-white"><s.icon className="h-5 w-5" /></div>
                 <h3 className="mt-4 text-[15px] font-bold text-ink">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.body}</p>
               </div>
@@ -386,7 +380,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="insights" className="relative overflow-hidden bg-white py-20">
+      <section id="insights" className="relative overflow-hidden bg-panel py-20">
         <div className="pointer-events-none absolute -left-24 top-1/2 h-80 w-80 -translate-y-1/2 rounded-full bg-teal-100/70 blur-3xl" />
         <div className="pointer-events-none absolute -right-16 top-10 h-72 w-72 rounded-full bg-brand-200/40 blur-3xl" />
         <div className="container-page relative grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.02fr_0.98fr]">
@@ -399,7 +393,7 @@ export default function LandingPage() {
               duration={1.1}
               speed={0.55}
               scrambleChars="01#/<>"
-              scrambleColor="#635BFF"
+              scrambleColor="#7E95FF"
               intro
               style={{
                 margin: '1rem 0 0',
@@ -409,7 +403,7 @@ export default function LandingPage() {
                 fontWeight: 600,
                 lineHeight: 1.45,
                 letterSpacing: '-0.015em',
-                color: '#1E293B',
+                color: '#E2E8F0',
               }}
             >
               Every dip and spike in your queue is a staffing decision waiting to happen.
@@ -428,13 +422,13 @@ export default function LandingPage() {
           </div>
 
           <div className="relative mx-auto w-full min-w-0 max-w-[460px]">
-            <div className="pointer-events-none absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-brand-200/60 via-white to-teal-100/70 blur-2xl" />
+            <div className="pointer-events-none absolute -inset-8 rounded-[2.5rem] bg-gradient-to-br from-brand-500/25 via-transparent to-teal-500/20 blur-2xl" />
             <ActivityRibbon
               className="relative"
               data={footfall}
               label="Tokens joined today"
               unit="tokens"
-              color="#635BFF"
+              color="#3565F2"
               width={440}
               height={124}
               defaultIndex={14}
@@ -498,7 +492,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="industries" className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 via-white to-white py-20">
+      <section id="industries" className="relative overflow-hidden bg-gradient-to-b from-slate-50/70 via-night to-night py-20">
         <div className="container-page relative">
           <div className="mx-auto max-w-2xl text-center">
             <span className="eyebrow">Built for every kind of front desk</span>
@@ -526,7 +520,7 @@ export default function LandingPage() {
         <div className="container-page relative mt-4">
           <div className="flex flex-wrap justify-center gap-2.5">
             {industries.map((i) => (
-              <span key={i} className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition duration-200 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-700">{i}</span>
+              <span key={i} className="rounded-full border border-slate-200 bg-panel px-4 py-2 text-sm font-medium text-slate-600 shadow-sm transition duration-200 hover:border-brand-200 hover:bg-brand-50 hover:text-brand-300">{i}</span>
             ))}
           </div>
         </div>
@@ -534,7 +528,7 @@ export default function LandingPage() {
 
       <section className="py-20">
         <div className="container-page">
-          <div className="card relative overflow-hidden border-brand-100 bg-gradient-to-br from-brand-50 via-white to-teal-50 p-8 shadow-lift sm:p-12">
+          <div className="card relative overflow-hidden border-brand-100 bg-gradient-to-br from-brand-50/80 via-panel to-teal-50/60 p-8 shadow-lift sm:p-12">
             <div className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-full bg-brand-200/40 blur-3xl" />
             <div className="relative grid items-center gap-10 lg:grid-cols-[1fr_auto]">
               <div className="text-center lg:text-left">
@@ -554,9 +548,9 @@ export default function LandingPage() {
                   fontSize={15}
                   fontWeight={800}
                   letterSpacing={1}
-                  color="#4F46E5"
+                  color="#7E95FF"
                   ring
-                  ringColor="rgba(99, 91, 255, 0.22)"
+                  ringColor="rgba(126, 149, 255, 0.28)"
                   hoverTilt={8}
                   className="mx-auto"
                 >

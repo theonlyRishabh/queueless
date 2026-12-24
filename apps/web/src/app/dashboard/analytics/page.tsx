@@ -25,7 +25,7 @@ import { DashboardShell } from '@/components/dashboard-shell';
 import { ErrorBanner, PageHeader, SkeletonRows, StatCard } from '@/components/ui';
 import { useToast } from '@/components/toast';
 
-const PIE_COLORS = ['#635BFF', '#14B8A6', '#F59E0B', '#EC4899', '#0EA5E9', '#8B5CF6', '#84CC16'];
+const PIE_COLORS = ['#3565F2', '#14B8A6', '#F59E0B', '#EC4899', '#0EA5E9', '#8B5CF6', '#84CC16'];
 
 export default function AnalyticsPage() {
   const { activeOrgId } = useAuth();
@@ -121,19 +121,19 @@ export default function AnalyticsPage() {
                   <AreaChart data={data.tokensByDay} margin={{ top: 8, right: 10, left: -18, bottom: 0 }}>
                     <defs>
                       <linearGradient id="gTotal" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#635BFF" stopOpacity={0.35} />
-                        <stop offset="95%" stopColor="#635BFF" stopOpacity={0} />
+                        <stop offset="5%" stopColor="#3565F2" stopOpacity={0.35} />
+                        <stop offset="95%" stopColor="#3565F2" stopOpacity={0} />
                       </linearGradient>
                       <linearGradient id="gDone" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="5%" stopColor="#14B8A6" stopOpacity={0.35} />
                         <stop offset="95%" stopColor="#14B8A6" stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(d: string) => d.slice(5)} axisLine={false} tickLine={false} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                    <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
-                    <Area type="monotone" dataKey="total" name="Total" stroke="#635BFF" strokeWidth={2.5} fill="url(#gTotal)" />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#22304B" vertical={false} />
+                    <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#94A3B8' }} tickFormatter={(d: string) => d.slice(5)} axisLine={false} tickLine={false} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#94A3B8' }} axisLine={false} tickLine={false} />
+                    <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
+                    <Area type="monotone" dataKey="total" name="Total" stroke="#3565F2" strokeWidth={2.5} fill="url(#gTotal)" />
                     <Area type="monotone" dataKey="completed" name="Completed" stroke="#14B8A6" strokeWidth={2.5} fill="url(#gDone)" />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -153,7 +153,7 @@ export default function AnalyticsPage() {
                         <Pie data={data.serviceBreakdown} dataKey="total" nameKey="serviceName" innerRadius={52} outerRadius={82} paddingAngle={3}>
                           {data.serviceBreakdown.map((entry, i) => <Cell key={entry.serviceId + entry.branchName} fill={PIE_COLORS[i % PIE_COLORS.length]} />)}
                         </Pie>
-                        <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
+                        <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
                       </PieChart>
                     </ResponsiveContainer>
                   </div>
@@ -177,11 +177,11 @@ export default function AnalyticsPage() {
               <div className="mt-4 h-[220px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={data.peakHours} margin={{ top: 8, right: 10, left: -22, bottom: 0 }}>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                    <XAxis dataKey="hour" tick={{ fontSize: 11, fill: '#64748B' }} tickFormatter={(h: number) => hourLabel(h)} interval={2} axisLine={false} tickLine={false} />
-                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#64748B' }} axisLine={false} tickLine={false} />
-                    <Tooltip labelFormatter={(h) => `${hourLabel(Number(h))}`} contentStyle={{ borderRadius: 12, border: '1px solid #E2E8F0', fontSize: 12 }} />
-                    <Bar dataKey="tokens" name="Tokens" fill="#635BFF" radius={[6, 6, 0, 0]} />
+                    <CartesianGrid strokeDasharray="3 3" stroke="#22304B" vertical={false} />
+                    <XAxis dataKey="hour" tick={{ fontSize: 11, fill: '#94A3B8' }} tickFormatter={(h: number) => hourLabel(h)} interval={2} axisLine={false} tickLine={false} />
+                    <YAxis allowDecimals={false} tick={{ fontSize: 11, fill: '#94A3B8' }} axisLine={false} tickLine={false} />
+                    <Tooltip labelFormatter={(h) => `${hourLabel(Number(h))}`} contentStyle={{ borderRadius: 12, border: '1px solid #24334C', backgroundColor: '#0E182B', color: '#F8FAFC', fontSize: 12 }} labelStyle={{ color: '#F8FAFC' }} itemStyle={{ color: '#E2E8F0' }} />
+                    <Bar dataKey="tokens" name="Tokens" fill="#3565F2" radius={[6, 6, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
@@ -217,7 +217,7 @@ export default function AnalyticsPage() {
           <div className="mt-5 grid gap-5 xl:grid-cols-2">
             <div className="card overflow-hidden">
               <div className="border-b border-slate-100 px-5 py-4">
-                <h2 className="flex items-center gap-2 font-bold text-ink"><TrendingUp className="h-4 w-4 text-brand-500" /> Queue performance today</h2>
+                <h2 className="flex items-center gap-2 font-bold text-ink"><TrendingUp className="h-4 w-4 text-brand-400" /> Queue performance today</h2>
               </div>
               <div className="table-wrap">
                 <table className="table !min-w-[480px]">
@@ -241,7 +241,7 @@ export default function AnalyticsPage() {
 
             <div className="card overflow-hidden">
               <div className="border-b border-slate-100 px-5 py-4">
-                <h2 className="flex items-center gap-2 font-bold text-ink"><BarChart3 className="h-4 w-4 text-brand-500" /> Staff workload</h2>
+                <h2 className="flex items-center gap-2 font-bold text-ink"><BarChart3 className="h-4 w-4 text-brand-400" /> Staff workload</h2>
               </div>
               <div className="table-wrap">
                 <table className="table !min-w-[480px]">

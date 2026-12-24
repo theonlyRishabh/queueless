@@ -123,7 +123,7 @@ export default function SuperAdminOrganizationsPage() {
                     <tr key={org.id}>
                       <td>
                         <button className="text-left" onClick={() => setDetailId(org.id)}>
-                          <p className="font-semibold text-ink hover:text-brand-600">{org.name}</p>
+                          <p className="font-semibold text-ink hover:text-brand-400">{org.name}</p>
                           <p className="font-mono text-[11px] text-slate-400">{org.slug}{org.category ? ` · ${org.category}` : ''}</p>
                         </button>
                       </td>

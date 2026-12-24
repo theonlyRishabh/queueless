@@ -206,7 +206,7 @@ function PlatformTicketModal({
             ) : (
               <ul className="space-y-3">
                 {ticket.messages.map((m) => (
-                  <li key={m.id} className={`rounded-xl border p-3 text-sm ${m.isStaff ? 'border-brand-100 bg-brand-50/60' : 'border-slate-200 bg-white'}`}>
+                  <li key={m.id} className={`rounded-xl border p-3 text-sm ${m.isStaff ? 'border-brand-100 bg-brand-50/60' : 'border-slate-200 bg-panel'}`}>
                     <div className="mb-1 flex items-center justify-between gap-2 text-xs">
                       <span className="font-semibold text-ink">{m.authorName} {m.isStaff && <span className="badge-brand ml-1">Staff</span>}</span>
                       <span className="text-slate-400">{formatDateTime(m.createdAt)}</span>

@@ -81,7 +81,7 @@ export default function HelpPage() {
     <div className="flex min-h-screen flex-col bg-surface">
       <CustomerHeader />
       <main className="flex-1">
-        <section className="border-b border-slate-200/70 bg-white">
+        <section className="border-b border-slate-200/70 bg-panel">
           <div className="container-page py-10 sm:py-12">
             <span className="eyebrow"><LifeBuoy className="h-3.5 w-3.5" /> Help centre</span>
             <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">How can we help?</h1>
@@ -138,7 +138,7 @@ export default function HelpPage() {
             </div>
 
             <div className="card mt-4 space-y-3 p-5 text-sm">
-              <p className="flex items-center gap-2 font-semibold text-ink"><MessageCircle className="h-4 w-4 text-brand-500" /> For businesses</p>
+              <p className="flex items-center gap-2 font-semibold text-ink"><MessageCircle className="h-4 w-4 text-brand-400" /> For businesses</p>
               <p className="text-xs text-slate-500">Already using QueueLess? Raise a ticket from <span className="font-medium text-ink">Dashboard → Help & support</span> to keep the conversation in your workspace.</p>
               <div className="grid gap-2 text-xs text-slate-600">
                 <span className="inline-flex items-center gap-2"><Mail className="h-3.5 w-3.5 text-slate-400" /> Replies come to your email inbox</span>

@@ -59,7 +59,7 @@ export default function SuperAdminUsersPage() {
                     <tr key={u.id}>
                       <td>
                         <div className="flex items-center gap-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-700">{u.name.slice(0, 1).toUpperCase()}</span>
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-xs font-bold text-brand-300">{u.name.slice(0, 1).toUpperCase()}</span>
                           <div>
                             <p className="font-semibold text-ink">{u.name} {u.isPlatformAdmin && <span className="badge-brand ml-1"><ShieldCheck className="mr-0.5 inline h-3 w-3" />Admin</span>}</p>
                             <p className="text-xs text-slate-500">{u.email}</p>

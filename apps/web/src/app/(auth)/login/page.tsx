@@ -55,7 +55,7 @@ function LoginInner() {
         <div>
           <div className="flex items-center justify-between">
             <label htmlFor="login-password" className="label">Password</label>
-            <Link href="/forgot-password" className="mb-1.5 text-xs font-semibold text-brand-600 hover:underline">Forgot password?</Link>
+            <Link href="/forgot-password" className="mb-1.5 text-xs font-semibold text-brand-400 hover:underline">Forgot password?</Link>
           </div>
           <input id="login-password" type="password" autoComplete="current-password" required className="input" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" />
         </div>
@@ -63,7 +63,7 @@ function LoginInner() {
       </form>
 
       <p className="mt-6 text-center text-sm text-slate-500">
-        New to QueueLess? <Link href="/register" className="font-semibold text-brand-600 hover:underline">Create your workspace</Link>
+        New to QueueLess? <Link href="/register" className="font-semibold text-brand-400 hover:underline">Create your workspace</Link>
       </p>
       <p className="mt-3 text-center text-xs text-slate-400">
         <Link href="/my-tickets" className="inline-flex items-center gap-1 hover:text-slate-600"><UserRound className="h-3.5 w-3.5" /> Looking for your ticket? View my tickets</Link>

@@ -104,7 +104,7 @@ export function WalkInModal({ open, onClose, queues, defaultQueueId, onCreated }
           <input id="wi-notes" className="input" value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="e.g. Follow-up visit" />
         </div>
         <label className="flex items-start gap-2.5 rounded-xl border border-slate-200 p-3 text-sm">
-          <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-600" checked={priority} onChange={(e) => setPriority(e.target.checked)} />
+          <input type="checkbox" className="mt-0.5 h-4 w-4 rounded border-slate-300 text-brand-400" checked={priority} onChange={(e) => setPriority(e.target.checked)} />
           <span><span className="font-semibold text-ink">Priority customer</span><span className="block text-xs text-slate-500">Priority tokens are called before regular waiting tokens.</span></span>
         </label>
         {priority && (

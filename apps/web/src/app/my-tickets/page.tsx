@@ -128,7 +128,7 @@ export default function MyTicketsPage() {
 
                     <div className="mt-4 flex items-end justify-between gap-3">
                       <div>
-                        <p className="text-3xl font-extrabold tracking-tight" style={{ color: summary?.brandColor ?? '#635BFF' }}>{summary?.tokenNumber ?? ref.tokenNumber ?? '--'}</p>
+                        <p className="text-3xl font-extrabold tracking-tight" style={{ color: summary?.brandColor ?? '#3565F2' }}>{summary?.tokenNumber ?? ref.tokenNumber ?? '--'}</p>
                         {summary?.joinedAt && <p className="mt-1 text-xs text-slate-500">Joined {formatDateTime(summary.joinedAt)}</p>}
                       </div>
                       <div className="flex shrink-0 items-center gap-2">

@@ -94,7 +94,7 @@ export default function DisplayScreenPage() {
   }
 
   const light = view.theme === 'light';
-  const brand = view.brandColor || '#635BFF';
+  const brand = view.brandColor || '#3565F2';
   const bg = light ? '#F4F6FB' : '#070B14';
   const fg = light ? '#0B1220' : '#FFFFFF';
   const muted = light ? 'rgba(11,18,32,0.55)' : 'rgba(255,255,255,0.55)';
@@ -116,7 +116,7 @@ export default function DisplayScreenPage() {
         <div className="flex min-w-0 items-center gap-4">
           {view.organizationLogoUrl ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={view.organizationLogoUrl} alt={view.organizationName} className="h-14 w-14 rounded-2xl bg-white object-cover p-1 lg:h-16 lg:w-16" />
+            <img src={view.organizationLogoUrl} alt={view.organizationName} className="h-14 w-14 rounded-2xl bg-panel object-cover p-1 lg:h-16 lg:w-16" />
           ) : (
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl font-black text-white lg:h-16 lg:w-16" style={{ background: brand }}>{view.organizationName.slice(0, 1).toUpperCase()}</span>
           )}

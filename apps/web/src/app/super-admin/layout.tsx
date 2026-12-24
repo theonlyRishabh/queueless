@@ -52,7 +52,7 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
 
   if (loading || !user) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-ink">
+      <div className="flex min-h-screen items-center justify-center bg-night">
         <FullPageLoader label="Checking platform access..." />
       </div>
     );
@@ -60,7 +60,7 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
 
   if (!user.isPlatformAdmin) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-ink px-6 text-center">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-night px-6 text-center">
         <ShieldCheck className="h-10 w-10 text-rose-400" />
         <h1 className="text-xl font-bold text-white">Platform access required</h1>
         <p className="max-w-sm text-sm text-white/60">Your account does not have super admin permissions.</p>
@@ -71,8 +71,8 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
 
   return (
     <div className="min-h-screen bg-surface">
-      {open && <div className="fixed inset-0 z-30 bg-ink/50 lg:hidden" onClick={() => setOpen(false)} />}
-      <aside className={cn('fixed inset-y-0 left-0 z-40 flex w-64 flex-col bg-ink text-white transition-transform lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
+      {open && <div className="fixed inset-0 z-30 bg-black/50 lg:hidden" onClick={() => setOpen(false)} />}
+      <aside className={cn('fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/[0.06] bg-panel text-white transition-transform lg:translate-x-0', open ? 'translate-x-0' : '-translate-x-full')}>
         <div className="flex items-center justify-between px-5 py-5">
           <Link href="/super-admin" className="flex items-center gap-2">
             <Logo dark />
@@ -115,7 +115,7 @@ export default function SuperAdminLayout({ children }: { children: React.ReactNo
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-white/80 px-4 py-3 backdrop-blur sm:px-6 lg:hidden">
+        <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-slate-200 bg-night/80 px-4 py-3 backdrop-blur sm:px-6 lg:hidden">
           <button onClick={() => setOpen(true)} className="btn-ghost btn-sm" aria-label="Open menu"><Menu className="h-5 w-5" /></button>
           <span className="text-sm font-bold text-ink">Super admin</span>
         </header>

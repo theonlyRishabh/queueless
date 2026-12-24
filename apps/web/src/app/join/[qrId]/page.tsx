@@ -79,7 +79,7 @@ export default function JoinBranchPage() {
 
   const info = lookupQuery.data.info;
   const { organization, branch, services } = info;
-  const brand = organization.brandColor || '#635BFF';
+  const brand = organization.brandColor || '#3565F2';
   const address = [branch.addressLine, branch.city, branch.state, branch.postalCode].filter(Boolean).join(', ');
 
   return (
@@ -90,14 +90,14 @@ export default function JoinBranchPage() {
           <div className="container-page py-10 sm:py-14">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-white/75">
               <span className="rounded-full bg-white/15 px-2.5 py-1">{organization.category || 'Virtual queue'}</span>
-              <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 ${branch.isOpenNow ? 'bg-emerald-400/20 text-emerald-100' : 'bg-white/15 text-white/80'}`}>
+              <span className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 ${branch.isOpenNow ? 'bg-emerald-400/20 text-emerald-800' : 'bg-white/15 text-white/80'}`}>
                 <span className={`h-1.5 w-1.5 rounded-full ${branch.isOpenNow ? 'bg-emerald-300' : 'bg-white/50'}`} /> {branch.isOpenNow ? 'Open now' : 'Closed now'}
               </span>
             </div>
             <div className="mt-4 flex items-start gap-4">
               {organization.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={organization.logoUrl} alt={organization.name} className="h-14 w-14 rounded-2xl bg-white object-cover p-1 shadow-lg" />
+                <img src={organization.logoUrl} alt={organization.name} className="h-14 w-14 rounded-2xl bg-panel object-cover p-1 shadow-lg" />
               ) : (
                 <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl font-extrabold">{organization.name.slice(0, 1).toUpperCase()}</span>
               )}
@@ -157,7 +157,7 @@ export default function JoinBranchPage() {
             )}
           </div>
           <p className="mt-6 text-center text-xs text-slate-500">
-            Joining online means you agree to our <Link href="/privacy" className="font-semibold text-brand-600 hover:underline">privacy policy</Link>. No app download needed.
+            Joining online means you agree to our <Link href="/privacy" className="font-semibold text-brand-400 hover:underline">privacy policy</Link>. No app download needed.
           </p>
         </section>
       </main>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/components/providers';
+import { SiteGlowCursor } from '@/components/site-effects';
 
 const sans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#635BFF',
+  themeColor: '#070B14',
   width: 'device-width',
   initialScale: 1,
 };
@@ -40,6 +41,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={sans.variable}>
       <body>
         <Providers>{children}</Providers>
+        <SiteGlowCursor />
       </body>
     </html>
   );

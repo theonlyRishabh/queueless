@@ -81,11 +81,11 @@ export default function AcceptInvitePage() {
   return (
     <div className="card p-6 sm:p-8">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-brand-50 text-sm font-bold text-brand-700">
+        <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-brand-50 text-sm font-bold text-brand-300">
           {info.organizationLogoUrl ? <img src={info.organizationLogoUrl} alt="" className="h-full w-full object-cover" /> : info.organizationName.slice(0, 2).toUpperCase()}
         </div>
         <div>
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand-600">You&apos;re invited</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand-400">You&apos;re invited</p>
           <h1 className="text-xl font-bold text-ink">Join {info.organizationName}</h1>
         </div>
       </div>
@@ -111,7 +111,7 @@ export default function AcceptInvitePage() {
         </div>
         <button disabled={busy} className="btn-primary w-full">{busy ? 'Joining...' : 'Accept invitation'}</button>
       </form>
-      <p className="mt-5 text-center text-xs text-slate-400">Already accepted? <Link href="/login" className="font-semibold text-brand-600 hover:underline">Sign in</Link></p>
+      <p className="mt-5 text-center text-xs text-slate-400">Already accepted? <Link href="/login" className="font-semibold text-brand-400 hover:underline">Sign in</Link></p>
     </div>
   );
 }

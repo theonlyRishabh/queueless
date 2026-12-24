@@ -66,15 +66,15 @@ export default function NotificationsPage() {
         }
       />
 
-      <div className="mb-4 inline-flex rounded-xl border border-slate-200 bg-white p-1">
-        <button onClick={() => setTab('inbox')} className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold ${tab === 'inbox' ? 'bg-ink text-white' : 'text-slate-600 hover:text-ink'}`}><Bell className="h-4 w-4" /> Inbox {notes && notes.unreadCount > 0 ? `(${notes.unreadCount})` : ''}</button>
-        <button onClick={() => setTab('deliveries')} className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold ${tab === 'deliveries' ? 'bg-ink text-white' : 'text-slate-600 hover:text-ink'}`}><Send className="h-4 w-4" /> Delivery log</button>
+      <div className="mb-4 inline-flex rounded-xl border border-slate-200 bg-panel p-1">
+        <button onClick={() => setTab('inbox')} className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold ${tab === 'inbox' ? 'bg-brand-500 text-white' : 'text-slate-600 hover:text-ink'}`}><Bell className="h-4 w-4" /> Inbox {notes && notes.unreadCount > 0 ? `(${notes.unreadCount})` : ''}</button>
+        <button onClick={() => setTab('deliveries')} className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold ${tab === 'deliveries' ? 'bg-brand-500 text-white' : 'text-slate-600 hover:text-ink'}`}><Send className="h-4 w-4" /> Delivery log</button>
       </div>
 
       {tab === 'inbox' ? (
         <>
           <div className="mb-4 flex items-center gap-2 text-sm">
-            <label className="inline-flex items-center gap-2 text-slate-600"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-600" checked={unreadOnly} onChange={(e) => { setUnreadOnly(e.target.checked); setPage(1); }} /> Show unread only</label>
+            <label className="inline-flex items-center gap-2 text-slate-600"><input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-brand-400" checked={unreadOnly} onChange={(e) => { setUnreadOnly(e.target.checked); setPage(1); }} /> Show unread only</label>
           </div>
           {notificationsQuery.isError && <ErrorBanner message={errorMessage(notificationsQuery.error)} onRetry={() => notificationsQuery.refetch()} />}
           <div className="card overflow-hidden">
@@ -141,7 +141,7 @@ export default function NotificationsPage() {
               </>
             )}
           </div>
-          <p className="mt-3 text-xs text-slate-500">Manage which events notify customers in <Link href="/dashboard/settings?tab=notifications" className="font-semibold text-brand-600 hover:underline">Settings → Notifications</Link>.</p>
+          <p className="mt-3 text-xs text-slate-500">Manage which events notify customers in <Link href="/dashboard/settings?tab=notifications" className="font-semibold text-brand-400 hover:underline">Settings → Notifications</Link>.</p>
         </>
       )}
     </DashboardShell>
