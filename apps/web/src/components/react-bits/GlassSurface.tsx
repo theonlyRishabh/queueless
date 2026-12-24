@@ -3975,6 +3975,10 @@ const GlassSurface = forwardRef(
       });
       pieceRef.current = piece;
       pieces.add(piece);
+      if (engine.failed) {
+        piece.content.style.opacity = '';
+        Object.assign(piece.host.style, frostStyle(material, piece, false));
+      }
       return () => {
         pieces.delete(piece);
         piece.leave();

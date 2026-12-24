@@ -79,23 +79,23 @@ export function MobileFooterSurface({ children }: { children: ReactNode }) {
       width="100%"
       height="auto"
       borderRadius={24}
-      tint="#0E182B"
-      tintOpacity={0.62}
-      frost={12}
-      refraction={0.9}
-      depth={18}
+      tint="#16264A"
+      tintOpacity={0.78}
+      frost={16}
+      refraction={1}
+      depth={22}
       zoom={1}
-      dispersion={0.1}
-      shine={1.05}
+      dispersion={0.15}
+      shine={1.35}
       lightAngle={315}
-      shadow={0.35}
-      saturation={1.05}
-      brightness={1}
+      shadow={0.55}
+      saturation={1.2}
+      brightness={1.12}
       elasticity={0.8}
       interactive={false}
       followPointer
       intro={false}
-      className="w-full"
+      className="w-full border border-white/15"
     >
       {children}
     </GlassSurface>

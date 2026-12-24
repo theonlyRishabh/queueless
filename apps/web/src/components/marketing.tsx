@@ -153,45 +153,82 @@ export function MarketingFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/[0.08] bg-gradient-to-b from-night to-slate-50/80">
       <FooterGlowCursor />
-      <div className="container-page relative z-10 grid gap-10 py-12 md:grid-cols-4">
-        <div>
+      <div className="container-page relative z-10 grid grid-cols-2 gap-x-6 gap-y-8 py-10 md:grid-cols-4 md:gap-10 md:py-12">
+        <div className="col-span-2 md:col-span-1">
           <Logo dark />
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-slate-500">Virtual queues, live wait times and happy customers. Built for clinics, salons, banks and every business with a front desk.</p>
+          <p className="mt-3 max-w-xs text-[13px] leading-relaxed text-slate-500 sm:text-sm">Virtual queues, live wait times and happy customers. Built for clinics, salons, banks and every business with a front desk.</p>
         </div>
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Product</p>
-          <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
-            <li><Link className="transition-colors hover:text-ink" href="/#features">Features</Link></li>
-            <li><Link className="transition-colors hover:text-ink" href="/#how-it-works">How it works</Link></li>
-            <li><Link className="transition-colors hover:text-ink" href="/pricing">Pricing</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Customers</p>
-          <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
-            <li><Link className="transition-colors hover:text-ink" href="/my-tickets">My tickets</Link></li>
-            <li><Link className="transition-colors hover:text-ink" href="/help">Help &amp; FAQ</Link></li>
-            <li><Link className="transition-colors hover:text-ink" href="/contact">Contact sales</Link></li>
-          </ul>
-        </div>
-        <div>
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-slate-400">Company</p>
-          <ul className="mt-3 space-y-2.5 text-sm text-slate-600">
-            <li><Link className="transition-colors hover:text-ink" href="/privacy">Privacy policy</Link></li>
-            <li><Link className="transition-colors hover:text-ink" href="/terms">Terms of service</Link></li>
-            <li><Link className="transition-colors hover:text-ink" href="/login">Business sign in</Link></li>
-          </ul>
+        <div className="col-span-2 grid grid-cols-2 gap-x-5 gap-y-7 min-[360px]:grid-cols-3 md:contents">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Product</p>
+            <ul className="mt-3 space-y-2.5 text-[13px] text-slate-500 sm:text-sm">
+              <li><Link className="transition-colors hover:text-ink" href="/#features">Features</Link></li>
+              <li><Link className="transition-colors hover:text-ink" href="/#how-it-works">How it works</Link></li>
+              <li><Link className="transition-colors hover:text-ink" href="/pricing">Pricing</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Customers</p>
+            <ul className="mt-3 space-y-2.5 text-[13px] text-slate-500 sm:text-sm">
+              <li><Link className="transition-colors hover:text-ink" href="/my-tickets">My tickets</Link></li>
+              <li><Link className="transition-colors hover:text-ink" href="/help">Help &amp; FAQ</Link></li>
+              <li><Link className="transition-colors hover:text-ink" href="/contact">Contact sales</Link></li>
+            </ul>
+          </div>
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-slate-400">Company</p>
+            <ul className="mt-3 space-y-2.5 text-[13px] text-slate-500 sm:text-sm">
+              <li><Link className="transition-colors hover:text-ink" href="/privacy">Privacy policy</Link></li>
+              <li><Link className="transition-colors hover:text-ink" href="/terms">Terms of service</Link></li>
+              <li><Link className="transition-colors hover:text-ink" href="/login">Business sign in</Link></li>
+            </ul>
+          </div>
         </div>
       </div>
-      <div className="relative z-10 border-t border-slate-200/80 py-5">
+      <div className="relative z-10 border-t border-slate-200/80 py-4 md:py-5">
         <div className="container-page">
           {isMobile ? (
-            <MobileFooterSurface>
-              <div className="flex w-full flex-col items-center gap-4 px-5 py-5 text-center text-xs text-slate-500">
-                <span>© {year} QueueLess. Built by Rishabh. All rights reserved.</span>
-                <SocialLinks dark />
-              </div>
-            </MobileFooterSurface>
+            <div className="relative">
+              <div aria-hidden="true" className="pointer-events-none absolute inset-x-8 -top-4 h-24 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(79,124,255,0.32),transparent_70%)] blur-2xl" />
+              <MobileFooterSurface>
+                <div className="flex w-full flex-col items-center gap-3 px-4 py-4 text-center sm:px-5 sm:py-5">
+                  <p className="text-[11px] leading-relaxed text-slate-600">© {year} QueueLess. Built by Rishabh. All rights reserved.</p>
+                  <nav aria-label="Social links" className="grid w-full grid-cols-3 gap-2">
+                    <a
+                      href={CREATOR.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Rishabh's GitHub profile"
+                      title="GitHub"
+                      className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.08] px-2 py-2.5 text-[11px] font-semibold text-white transition duration-200 hover:border-brand-300/60 hover:bg-white/[0.14] active:scale-[0.98]"
+                    >
+                      <GithubMark className="h-4 w-4" />
+                      <span>GitHub</span>
+                    </a>
+                    <a
+                      href={`mailto:${CREATOR.email}`}
+                      aria-label={`Email ${CREATOR.email}`}
+                      title={CREATOR.email}
+                      className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.08] px-2 py-2.5 text-[11px] font-semibold text-white transition duration-200 hover:border-brand-300/60 hover:bg-white/[0.14] active:scale-[0.98]"
+                    >
+                      <Mail className="h-4 w-4" />
+                      <span>Email</span>
+                    </a>
+                    <a
+                      href={CREATOR.portfolio}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Open Rishabh's portfolio website"
+                      title="Portfolio"
+                      className="flex min-w-0 flex-col items-center justify-center gap-1 rounded-xl border border-white/15 bg-white/[0.08] px-2 py-2.5 text-[11px] font-semibold text-white transition duration-200 hover:border-brand-300/60 hover:bg-white/[0.14] active:scale-[0.98]"
+                    >
+                      <Globe className="h-4 w-4" />
+                      <span>Portfolio</span>
+                    </a>
+                  </nav>
+                </div>
+              </MobileFooterSurface>
+            </div>
           ) : (
             <div className="flex flex-col items-center justify-between gap-4 text-xs text-slate-500 lg:flex-row">
               <span>© {year} QueueLess. Built by Rishabh. All rights reserved.</span>
